@@ -361,7 +361,7 @@ export function CoverGallery({
               {style === "3d_with_text" && !selectedModel.goodForCyrillic && (
                 <p className="text-[11px] text-amber-400">
                   ⚠ Эта модель плохо рисует кириллицу — заголовок на плашке может выйти
-                  кривой. Лучше gpt-image-2 или gpt-image-1.5.
+                  кривой. Лучше gpt-image-2 или GPT Image 2.6.
                 </p>
               )}
             </div>

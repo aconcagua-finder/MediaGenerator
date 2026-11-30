@@ -13,8 +13,8 @@
 | Модель | ID | Цена (1024x1024, medium) |
 |--------|----|--------------------------|
 | GPT Image 2 | `gpt-image-2` | $0.053 |
-| GPT Image 1.5 | `gpt-image-1.5` | $0.034 |
-| GPT Image 1 Mini | `gpt-image-1-mini` | $0.011 |
+| ~~GPT Image 1.5~~ | ~~`gpt-image-1.5`~~ | отключена 01.12.2026, убрана (W49) |
+| ~~GPT Image 1 Mini~~ | ~~`gpt-image-1-mini`~~ | отключена 01.12.2026, убрана (W49) |
 
 > `gpt-image-2` (флагман, апр 2026) — лучшее качество и кириллица, но **не**
 > поддерживает прозрачный фон (только opaque/auto). Для прозрачного фона —
@@ -26,8 +26,8 @@
 > | Модель | Отключение | Замена |
 > |--------|-----------|--------|
 > | `gpt-image-1` | **23.10.2026** ✅ отключена, убрана (W44) | `gpt-image-2.5-sunburst` / `-flare` |
-> | `gpt-image-1.5` | **01.12.2026** | `gpt-image-2.6-sunburst` / `-flare` (W46) |
-> | `gpt-image-1-mini` | **01.12.2026** | `gpt-image-2.6-sunburst` / `-flare` (W46) |
+> | `gpt-image-1.5` | **01.12.2026** ✅ убрана (W49) | `gpt-image-2.6-sunburst` / `-flare` (W46) |
+> | `gpt-image-1-mini` | **01.12.2026** ✅ убрана (W49) | `gpt-image-2.6-sunburst` / `-flare` (W46) |
 > | `gpt-image-2` (+ снапшот `-2026-04-21`) | **10.02.2027** (объявлено 10.11.2026, W48) | `gpt-image-2.6-sunburst` / `-flare` |
 >
 > (W44: OpenAI теперь рекомендует замену `gpt-image-2.5-*`, а не `gpt-image-2`. У нас 2.5 доступна
@@ -81,10 +81,13 @@
 | Модель | ID | Цена |
 |--------|----|------|
 | Grok Imagine | `grok-imagine-image` | $0.02/изобр. |
-| Grok Imagine Quality | `grok-imagine-image-quality` | $0.05/изобр. |
+| Grok Imagine 2.0 | `grok-imagine-image-2.0` | $0.04/изобр. |
+| ~~Grok Imagine Quality~~ | ~~`grok-imagine-image-quality`~~ | выведена xAI 02.11.2026, убрана (W49) |
 
-> `grok-imagine-image-pro` выведен из эксплуатации 15.05.2026 — теперь это
-> просто алиас на `grok-imagine-image-quality` (запросы авто-редиректятся).
+> `grok-imagine-image-pro` выведен из эксплуатации 15.05.2026 (алиас на `-quality`).
+> W49: `grok-imagine-image-quality` выведена 02.11.2026 (docs.x.ai migration guide), оба слага
+> редиректят на `grok-imagine-image-2.0` с `quality: low` — дубль 2.0, из сида убрана, строка
+> `model_registry` гасится через `RETIRED_XAI_MODELS`.
 
 ### Параметры
 
@@ -531,6 +534,38 @@ $0.048 (OpenRouter сейчас даёт скидку 50%). Цены Gemini-по
 > - **Perplexity:** даты отключения Sonar Chat Completions в changelog нет; 24.10 из Agent API уходят GPT-5.x — не касается.
 > - **Дубли цен:** `OPENAI_PRICING` (reddit-search), `PERPLEXITY_PRICING`, `cover-models.ts` совпадают с живыми ценами.
 
+> **Аудит 2026-W49 (30.11.2026).**
+> - **Механический дифф.** Видео: 30 id (было 33). ❗ **Убраны** `kwaivgi/kling-v3.0-pro`, `kwaivgi/kling-v3.0-std`,
+>   `kwaivgi/kling-video-o1`, `alibaba/wan-2.6`, `alibaba/wan-2.7`: пропали из `/videos/models`, `POST /videos` с ними → 404
+>   «No endpoints found» (контроль `seedance-2.0` → 400 на ту же заведомо неверную длительность). Генераций ими в БД нет.
+>   Новых id нет; вне реестра — прежние осознанные пропуски: `heygen/heygen-avatar-6` и `-6-turbo` и `heygen/avatar-iv`
+>   (говорящий аватар по дорожке — контракт OpenRouter не проверен, режим «Картинка + звук» сделан на fal),
+>   `gemini-omni-1.1-flash` (03.12.2026 Google переводит её на 1.2, она в реестре), `flux-video-edit` (v2v-кандидат,
+>   контракт не проверен), `flux-video-upscale` (апскейл — режима нет).
+>   Картинки: 74 id, новых нет. Вне реестра — прежние пропуски: `minimax-h3-image-highspeed` (та же H3 вдвое дороже),
+>   `tencent/hy-world-2.1-panorama` (только 360°), `qwen-image-2.1-pro` (дороже Qwen 3 Pro), `krea/k3-edit` и Recraft V4 Styles
+>   (`-styles`, `-pro`, `-vector`, `-pro-vector` — нужен входной файл), дубли прямых провайдеров (`openai/gpt-image-1|1-mini|2`,
+>   `recraft-v3`, `flux.2-klein-4b`), Gemini `*-preview` (ретайрнуты), `openrouter/auto|auto-code|auto-beta` (роутеры).
+>   Текст: новых id у вендоров реестра с 18.11 нет; пропущены как раньше `*:batch`, `*-pro`, снапшот `deepseek-v4.1-flash-1017`,
+>   `gemini-omni-*` (видео), `qwen3.8-max-prime`/`-omni-flash`, `gemini-nano-banana-2.1` (image).
+> - **Чат:** дрейф `deepseek-v4.1-flash` $0.0498/$0.1992 → $0.051/$0.567 (выход ×2.8, реселлеры). `deepseek-v4-pro`
+>   $0.888/$1.507 против $0.9/$1.5 — в пределах 1.5%, не трогали. ⏳ `gpt-5-mini` — 11.12.2026 (замена `gpt-6.1-terra`).
+> - **Картинки:** ❗ OpenAI подтвердил отключение `gpt-image-1.5`/`gpt-image-1-mini` **01.12.2026** — убраны из сида, правок,
+>   обложек (`openai:gpt-image-1.5` — не был дефолтом стиля), `cost-calculator.ts`, `capabilities.ts`; строки `model_registry`
+>   гасятся через `RETIRED_OPENAI_MODELS`. Прозрачный фон остаётся у OpenRouter-моделей (GPT Image 2.6, Seedream 5.5, MAI-Image 2.7).
+>   xAI: `grok-imagine-image-quality` выведена 02.11 (редирект на 2.0 low) — убрана, `RETIRED_XAI_MODELS`. ⚠️ Ключ xAI в сервисе
+>   отвечает 403 «used all available credits or reached its monthly spending limit» — прямые Grok Imagine сейчас не работают.
+>   FLUX.2 pro/max/flex, Seedream 4.5, все Gemini-слаги — `/endpoints` 200, status 0. Google: `gemini-2.5-flash-image` —
+>   15.03.2027, у `gemini-3.1-flash-image`/`3-pro-image` дат нет. BFL/Recraft: новых моделей и депрекейшенов нет.
+> - **Видео:** `seedance-2.0-fast` подорожал $0.0000042 → $0.0000056/токен (+33%): 480p $0.0538, 720p $0.121 за сек.
+>   У `seedance-2.5` появился 1080p (SKU $0.0000117/токен → $0.5686/сек) — добавлен. Новые соотношения сторон у Wan 3.0 (21:9),
+>   Grok 1.5 (21:9, 5:2), FLUX 3 Video (2:1, 9:21) и более мелкий шаг длительностей — не заводили (курированные списки).
+>   xAI новее `grok-imagine-video-1.5` нет.
+> - **Классификатор:** `claude-sonnet-4.6` Active, не раньше 17.02.2027. Новое у Anthropic: `claude-opus-4.5` уходит 22.01.2027
+>   (в реестре нет); Sonnet 4.5 — 30.11.2026 (в реестре нет).
+> - **Публикации:** `PERPLEXITY_PRICING` — изменений Sonar нет. `OPENAI_PRICING` (reddit-search) совпадает с `text-models.ts`.
+>   Обложки: без `gpt-image-1.5`, остальные слаги живы.
+
 > **Аудит 2026-W48 (23.11.2026).**
 > - **Механический дифф.** Видео: 33 id (+3). **Добавлена** `bytedance/seedance-2.5-flash` (15.11): t2v/i2v (первый и
 >   последний кадр), 4–30 сек, 480p/720p, со звуком, $0.000007/токен → 480p $0.0673 / 720p $0.1512 за сек (на треть дешевле
@@ -849,11 +884,8 @@ Reddit-обсуждений: запускается web-search-tool, модел�
 | `bytedance/seedance-2.0` | оба | да | 4/8/12 | 480p/720p/1080p/4K | ~0.07 |
 | `alibaba/happyhorse-1.1` | оба | нет¹ | 4/8/12 | 720p/1080p | ~0.099 |
 | `google/veo-3.1` | оба | да | 4/6/8 | 720p/1080p/4K | ~0.40 |
-| `kwaivgi/kling-v3.0-pro` | оба | да | 5/10 | 720p | ~0.168 |
-| `kwaivgi/kling-video-o1` | оба | да | 5/10 | 720p | ~0.112 |
 | `google/veo-3.1-fast` | оба | да | 4/6/8 | 720p/1080p/4K | ~0.12 |
 | `google/veo-3.1-lite` | оба | да | 4/6/8 | 720p/1080p | ~0.05 |
-| `kwaivgi/kling-v3.0-std` | оба | да | 5/10 | 720p | ~0.126 |
 | `minimax/hailuo-3` | оба | да³ | 5/10 | 2K | ~0.13 |
 | `runway/gen-4.5` | оба | нет | 5/10 | 720p | ~0.12 |
 | `black-forest-labs/flux-3-video` | оба | да⁴ | 5/10/15/20 | 720p/1080p/2K/4K | ~0.17–0.41 |
@@ -861,11 +893,9 @@ Reddit-обсуждений: запускается web-search-tool, модел�
 | `minimax/hailuo-2.3` | оба | нет | 6/10 | 1080p | ~0.082 |
 | `alibaba/wan-3.0` | оба | да | 5–30 | 480p/720p/1080p | ~0.10 |
 | `alibaba/wan-3.0-prime` | оба | да | 5–30 | 480p/720p/1080p | ~0.14 |
-| `alibaba/wan-2.6` | оба | да | 5/10 | 720p/1080p | ~0.10 |
-| `alibaba/wan-2.7` | оба | да | 5/10 | 720p/1080p | ~0.10 |
-| `bytedance/seedance-2.5` | оба | да | 4–30 | 480p/720p | ~0.10–0.23 |
+| `bytedance/seedance-2.5` | оба | да | 4–30 | 480p/720p/1080p (W49) | ~0.10–0.57 |
 | `bytedance/seedance-2.5-flash` (W48) | оба | да | 4–30 | 480p/720p | ~0.067–0.15 |
-| `bytedance/seedance-2.0-fast` | оба | да | 4/8/12 | 480p/720p | ~0.04 |
+| `bytedance/seedance-2.0-fast` | оба | да | 4/8/12 | 480p/720p | ~0.054–0.12 (W49) |
 | `bytedance/seedance-2.0-mini` | оба | да | 4/8/12 | 480p/720p | ~0.034–0.076 |
 | `x-ai/grok-imagine-video` | оба | нет | 5/10 | 480p/720p | ~0.06 |
 | `x-ai/grok-imagine-video-1.5` | оба² | нет² | 5/10 | 480p/720p/1080p | ~0.08–0.25 |
@@ -873,6 +903,9 @@ Reddit-обсуждений: запускается web-search-tool, модел�
 | `heygen/heygen-video-1` | оба | встроен⁵ | 5/10/15 | 480p/768p/1080p/2K | ~0.02–0.10 |
 | `google/gemini-omni-1.2-flash` (W46) | оба | да (в цене) | 3/5/8/10/12/15 | 360p/720p/1080p/4K | ~0.023–0.209 |
 | `tbc/mischief-1` | только i2v | нет | 3/5 | 480p/720p (16:9) | ~0.005–0.01 |
+
+W49: Kling 3.0 Pro/Std, Kling O1, Wan 2.6 и Wan 2.7 пропали с OpenRouter (`POST /videos` → 404
+«No endpoints found») и убраны из реестра. Wan 2.7 в режиме «Картинка + звук» идёт через fal — не затронута.
 
 Источник правды — `src/lib/providers/video-models.ts`. Цены за секунду — ориентир для UI;
 точная сумма берётся из ответа OpenRouter (`usage.cost`) после генерации.

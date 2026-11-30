@@ -68,26 +68,6 @@ const EDIT_MODELS: EditModel[] = [
     category: "OpenAI — точные правки",
     isNew: true,
   },
-  {
-    key: "openai::gpt-image-1.5",
-    provider: "openai",
-    modelId: "gpt-image-1.5",
-    name: "GPT Image 1.5",
-    vendorLabel: "OpenAI",
-    vendorTone: "openai",
-    hint: "Предыдущая флагман — стабильная и проверенная",
-    category: "OpenAI — точные правки",
-  },
-  {
-    key: "openai::gpt-image-1-mini",
-    provider: "openai",
-    modelId: "gpt-image-1-mini",
-    name: "GPT Image 1 Mini",
-    vendorLabel: "OpenAI",
-    vendorTone: "openai",
-    hint: "Бюджетный вариант OpenAI — быстро и дёшево",
-    category: "OpenAI — точные правки",
-  },
 
   // === Google Gemini через OpenRouter (Nano Banana) ===
   {

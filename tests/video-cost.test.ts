@@ -47,12 +47,6 @@ describe("оценка стоимости видео", () => {
     expect(noAudio).toBeCloseTo(1.6, 4) // 0.20 × 8
   })
 
-  it("Kling 3.0 Pro — звук +50%, разрешение не влияет", () => {
-    const kling = getVideoModel("kwaivgi/kling-v3.0-pro")!
-    expect(estimateVideoCost(kling, { durationSeconds: 5, resolution: "720p", audio: true })).toBeCloseTo(0.84, 4)
-    expect(estimateVideoCost(kling, { durationSeconds: 5, resolution: "720p", audio: false })).toBeCloseTo(0.56, 4)
-  })
-
   it("videoPriceFrom — минимальная цена среди разрешений (для «от $X/сек»)", () => {
     expect(videoPriceFrom(seedance)).toBeCloseTo(0.0673, 4) // 480p — самое дешёвое
   })
@@ -104,6 +98,10 @@ describe("оценка стоимости видео", () => {
     expect(p("bytedance/seedance-2.0-mini", "720p")).toBeCloseTo(1280 * 720 * 0.0234375 * 0.0000035, 3)
     expect(p("bytedance/seedance-2.5", "720p")).toBeCloseTo(1280 * 720 * 0.0234375 * 0.0000107, 3)
     expect(p("bytedance/seedance-2.5", "480p")).toBeCloseTo(854 * 480 * 0.0234375 * 0.0000107, 3)
+    // W49: у Seedance 2.5 появился 1080p (свой SKU), Seedance 2.0 Fast подорожал до $0.0000056
+    expect(p("bytedance/seedance-2.5", "1080p")).toBeCloseTo(1920 * 1080 * 0.0234375 * 0.0000117, 3)
+    expect(p("bytedance/seedance-2.0-fast", "720p")).toBeCloseTo(1280 * 720 * 0.0234375 * 0.0000056, 3)
+    expect(p("bytedance/seedance-2.0-fast", "480p")).toBeCloseTo(854 * 480 * 0.0234375 * 0.0000056, 3)
     expect(p("bytedance/seedance-2.5-flash", "720p")).toBeCloseTo(1280 * 720 * 0.0234375 * 0.000007, 3)
     expect(p("bytedance/seedance-2.5-flash", "480p")).toBeCloseTo(854 * 480 * 0.0234375 * 0.000007, 3)
   })

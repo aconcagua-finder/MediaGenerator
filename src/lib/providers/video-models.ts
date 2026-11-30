@@ -171,38 +171,6 @@ export const VIDEO_MODELS: VideoModel[] = [
     },
     isNew: true,
   },
-  {
-    id: "kwaivgi/kling-v3.0-pro",
-    name: "Kling 3.0 Pro",
-    vendor: "kuaishou",
-    description: "Kuaishou — топовая модель, плавное движение и звук. Озвучка только англ/кит/яп/кор/исп.",
-    modes: ["t2v", "i2v"],
-    supportsAudio: true,
-    russianSpeech: "none",
-    durations: [5, 10],
-    resolutions: ["720p"],
-    aspectRatios: ["16:9", "9:16", "1:1"],
-    // разрешение не влияет; звук +50%
-    price: {
-      perSecond: { "720p": 0.112 },
-      perSecondAudio: { "720p": 0.168 },
-    },
-    isNew: true,
-  },
-  {
-    id: "kwaivgi/kling-video-o1",
-    name: "Kling O1",
-    vendor: "kuaishou",
-    description: "Kuaishou — новейшая флагманская модель Kling: лучше понимает сложные промпты, плавное движение и звук. Озвучка не на русском.",
-    modes: ["t2v", "i2v"],
-    supportsAudio: true,
-    russianSpeech: "none",
-    durations: [5, 10],
-    resolutions: ["720p"],
-    aspectRatios: ["16:9", "9:16", "1:1"],
-    price: { perSecond: { "720p": 0.112 } },
-    isNew: true,
-  },
 
   // ===== Баланс цены и качества =====
   {
@@ -254,23 +222,6 @@ export const VIDEO_MODELS: VideoModel[] = [
       perSecondAudio: { "720p": 0.05, "1080p": 0.08 },
     },
     isNew: true,
-  },
-  {
-    id: "kwaivgi/kling-v3.0-std",
-    name: "Kling 3.0 Std",
-    vendor: "kuaishou",
-    description: "Kuaishou — стандартная версия Kling, дешевле Pro. Звук, i2v. Без русской озвучки.",
-    modes: ["t2v", "i2v"],
-    supportsAudio: true,
-    russianSpeech: "none",
-    durations: [5, 10],
-    resolutions: ["720p"],
-    aspectRatios: ["16:9", "9:16", "1:1"],
-    // разрешение не влияет; звук +50%
-    price: {
-      perSecond: { "720p": 0.084 },
-      perSecondAudio: { "720p": 0.126 },
-    },
   },
   {
     id: "minimax/hailuo-3",
@@ -376,35 +327,6 @@ export const VIDEO_MODELS: VideoModel[] = [
     aspectRatios: ["16:9", "9:16", "1:1", "4:3", "3:4"],
     // тариф по разрешению (duration_seconds_Xp), звук включён в цену
     price: { perSecond: { "480p": 0.068, "720p": 0.14, "1080p": 0.28 } },
-    isNew: true,
-  },
-  {
-    id: "alibaba/wan-2.6",
-    name: "Wan 2.6",
-    vendor: "alibaba",
-    description: "Alibaba — прошлое поколение Wan: теперь со звуком и i2v, до 1080p. Русская озвучка не гарантирована. Wan 3.0 — новейшее поколение с длинными клипами.",
-    modes: ["t2v", "i2v"],
-    supportsAudio: true,
-    russianSpeech: "partial",
-    durations: [5, 10],
-    resolutions: ["720p", "1080p"],
-    aspectRatios: ["16:9", "9:16"],
-    // тариф по разрешению (ставки t2v; i2v чуть дороже), звук включён
-    price: { perSecond: { "720p": 0.08, "1080p": 0.12 } },
-  },
-  {
-    id: "alibaba/wan-2.7",
-    name: "Wan 2.7",
-    vendor: "alibaba",
-    description: "Alibaba — поколение Wan 2.x: больше длительностей и форматов, со звуком и i2v. Русский — не гарантирован. Wan 3.0 — новее и с длинными клипами.",
-    modes: ["t2v", "i2v"],
-    supportsAudio: true,
-    russianSpeech: "partial",
-    durations: [5, 10],
-    resolutions: ["720p", "1080p"],
-    aspectRatios: ["16:9", "9:16", "1:1", "4:3", "3:4"],
-    // плоская за секунду, разрешение не влияет
-    price: { perSecond: { "720p": 0.1, "1080p": 0.1 } },
     isNew: true,
   },
   {
@@ -542,8 +464,8 @@ export const VIDEO_MODELS: VideoModel[] = [
     durations: [4, 8, 12],
     resolutions: ["480p", "720p"],
     aspectRatios: ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9", "9:21"],
-    // video_tokens подешевел $0.0000056 → $0.0000042 (аудит W34, −25%)
-    price: { perSecond: { "480p": 0.0404, "720p": 0.0907 } },
+    // video_tokens вернулся к $0.0000056 (аудит W49, +33%; в W34 дешевел с 0.0000056 до 0.0000042)
+    price: { perSecond: { "480p": 0.0538, "720p": 0.121 } },
     isNew: true,
   },
   {
@@ -565,15 +487,16 @@ export const VIDEO_MODELS: VideoModel[] = [
     id: "bytedance/seedance-2.5",
     name: "Seedance 2.5",
     vendor: "bytedance",
-    description: "ByteDance — новое поколение Seedance для длинных историй: клипы до 30 сек, стартовый и конечный кадр, до 720p, со звуком. Дороже Seedance 2.0 при том же разрешении. Без русской озвучки.",
+    description: "ByteDance — новое поколение Seedance для длинных историй: клипы до 30 сек, стартовый и конечный кадр, до 1080p, со звуком. Дороже Seedance 2.0 при том же разрешении. Без русской озвучки.",
     modes: ["t2v", "i2v"],
     supportsAudio: true,
     russianSpeech: "none",
     durations: [4, 8, 12, 16, 20, 30],
-    resolutions: ["480p", "720p"],
+    resolutions: ["480p", "720p", "1080p"],
     aspectRatios: ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"],
-    // video_tokens $0.0000107 (звук не влияет): 854×480×0.0234375×цена и 1280×720×0.0234375×цена
-    price: { perSecond: { "480p": 0.1028, "720p": 0.2311 } },
+    // video_tokens $0.0000107 (звук не влияет): 854×480×0.0234375×цена и 1280×720×0.0234375×цена;
+    // 1080p (W49) — отдельный SKU $0.0000117: 1920×1080×0.0234375×цена
+    price: { perSecond: { "480p": 0.1028, "720p": 0.2311, "1080p": 0.5686 } },
     isNew: true,
   },
   {
@@ -691,13 +614,6 @@ export const VIDEO_PRICING_SKUS: Record<string, Record<string, number>> = {
     duration_seconds_with_audio: 0.4, duration_seconds_with_audio_4k: 0.6,
     duration_seconds_without_audio: 0.2, duration_seconds_without_audio_4k: 0.4,
   },
-  "kwaivgi/kling-v3.0-pro": {
-    duration_seconds: 0.112, duration_seconds_with_audio: 0.168,
-    text_to_video_duration_seconds_480p: 0.112, text_to_video_duration_seconds_720p: 0.112,
-    image_to_video_duration_seconds_720p: 0.112, text_to_video_duration_seconds_1080p: 0.112,
-    image_to_video_duration_seconds_1080p: 0.112,
-  },
-  "kwaivgi/kling-video-o1": { duration_seconds: 0.112 },
   "google/veo-3.1-fast": {
     duration_seconds_with_audio: 0.12, duration_seconds_with_audio_4k: 0.3, duration_seconds_with_audio_720p: 0.1,
     duration_seconds_without_audio: 0.1, duration_seconds_without_audio_4k: 0.25, duration_seconds_without_audio_720p: 0.08,
@@ -705,12 +621,6 @@ export const VIDEO_PRICING_SKUS: Record<string, Record<string, number>> = {
   "google/veo-3.1-lite": {
     duration_seconds_with_audio: 0.08, duration_seconds_without_audio: 0.05,
     duration_seconds_with_audio_720p: 0.05, duration_seconds_without_audio_720p: 0.03,
-  },
-  "kwaivgi/kling-v3.0-std": {
-    duration_seconds: 0.084, duration_seconds_with_audio: 0.126,
-    text_to_video_duration_seconds_480p: 0.084, text_to_video_duration_seconds_720p: 0.084,
-    image_to_video_duration_seconds_720p: 0.084, text_to_video_duration_seconds_1080p: 0.084,
-    image_to_video_duration_seconds_1080p: 0.084,
   },
   "minimax/hailuo-3": { duration_seconds: 0.13, reference_images: 0.04 },
   "minimax/hailuo-2.3": { duration_seconds: 0.0817 },
@@ -722,14 +632,8 @@ export const VIDEO_PRICING_SKUS: Record<string, Record<string, number>> = {
     cents_per_second_video_continuation_720p: 41, cents_per_second_video_continuation_1080p: 53,
     cents_per_second_video_continuation_2k: 31, cents_per_second_video_continuation_4k: 45,
   },
-  "alibaba/wan-2.6": {
-    text_to_video_duration_seconds_480p: 0.04, text_to_video_duration_seconds_720p: 0.08,
-    image_to_video_duration_seconds_720p: 0.1, text_to_video_duration_seconds_1080p: 0.12,
-    image_to_video_duration_seconds_1080p: 0.15,
-  },
-  "alibaba/wan-2.7": { duration_seconds: 0.1 },
   "alibaba/wan-3.0": { duration_seconds_480p: 0.05, duration_seconds_720p: 0.1, duration_seconds_1080p: 0.2 },
-  "bytedance/seedance-2.0-fast": { video_tokens: 0.0000042, video_tokens_without_audio: 0.0000042, video_tokens_with_video_input: 0.000002475 },
+  "bytedance/seedance-2.0-fast": { video_tokens: 0.0000056, video_tokens_without_audio: 0.0000056, video_tokens_with_video_input: 0.0000033 },
   "x-ai/grok-imagine-video": {
     cents_per_image_input: 0.2, cents_per_video_output_second_480p: 5, cents_per_video_output_second_720p: 7,
   },
@@ -744,7 +648,10 @@ export const VIDEO_PRICING_SKUS: Record<string, Record<string, number>> = {
   "minimax/hailuo-3-max": { duration_seconds: 0.08, duration_seconds_480p: 0.05, duration_seconds_768p: 0.08 },
   "alibaba/wan-3.0-prime": { duration_seconds_480p: 0.068, duration_seconds_720p: 0.14, duration_seconds_1080p: 0.28 },
   "bytedance/seedance-2.0-mini": { video_tokens: 0.0000035, video_tokens_without_audio: 0.0000035, video_tokens_with_video_input: 0.0000021 },
-  "bytedance/seedance-2.5": { video_tokens: 0.0000107, video_tokens_without_audio: 0.0000107, video_tokens_with_video_input: 0.0000064 },
+  "bytedance/seedance-2.5": {
+    video_tokens: 0.0000107, video_tokens_without_audio: 0.0000107, video_tokens_with_video_input: 0.0000064,
+    video_tokens_1080p: 0.0000117, video_tokens_1080p_with_video_input: 0.000007,
+  },
   "bytedance/seedance-2.5-flash": { video_tokens: 0.000007, video_tokens_without_audio: 0.000007, video_tokens_with_video_input: 0.0000043 },
   "runway/aleph-2": { cents_per_second_output: 28, minimum_cents_per_generation: 56 },
   "heygen/heygen-video-1": {

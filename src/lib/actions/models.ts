@@ -27,6 +27,15 @@ const RETIRED_OPENROUTER_MODELS = [
  */
 const RETIRED_OPENAI_MODELS = [
   "gpt-image-1", // отключена OpenAI 23.10.2026 («does not exist», аудит W44)
+  "gpt-image-1.5", // отключается OpenAI 01.12.2026 → gpt-image-2.6-* (аудит W49)
+  "gpt-image-1-mini", // отключается OpenAI 01.12.2026 → gpt-image-2.6-* (аудит W49)
+]
+
+/**
+ * Модели прямого xAI, выведенные провайдером (убраны из SEED_MODELS).
+ */
+const RETIRED_XAI_MODELS = [
+  "grok-imagine-image-quality", // xAI вывела 02.11.2026, слаг редиректит на grok-imagine-image-2.0 (low) — дубль (аудит W49)
 ]
 
 /**
@@ -96,6 +105,15 @@ export async function seedModels() {
       and(
         eq(modelRegistry.provider, "openai"),
         inArray(modelRegistry.modelId, RETIRED_OPENAI_MODELS),
+      ),
+    )
+  await db
+    .update(modelRegistry)
+    .set({ isActive: false })
+    .where(
+      and(
+        eq(modelRegistry.provider, "xai"),
+        inArray(modelRegistry.modelId, RETIRED_XAI_MODELS),
       ),
     )
 
