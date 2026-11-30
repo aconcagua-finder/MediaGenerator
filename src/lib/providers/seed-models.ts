@@ -42,7 +42,7 @@ export const SEED_MODELS: SeedModel[] = [
       },
       // GPT Image 2 не поддерживает transparent background (отвечает 400),
       // поэтому опция фона тут отсутствует. Для прозрачного фона — GPT Image 2.6 / Seedream 5.5
-      // через OpenRouter (W47; gpt-image-1.5 отключается 01.12.2026).
+      // через OpenRouter (gpt-image-1.5 OpenAI отключила 01.12.2026, убрана аудитом W49).
       moderation: {
         type: "select",
         label: "Модерация",
@@ -55,94 +55,6 @@ export const SEED_MODELS: SeedModel[] = [
       low:    { "1024x1024": 0.006, wide: 0.009 },
       medium: { "1024x1024": 0.053, wide: 0.080 },
       high:   { "1024x1024": 0.211, wide: 0.317 },
-    },
-  },
-  {
-    provider: "openai",
-    modelId: "gpt-image-1.5",
-    displayName: "GPT Image 1.5",
-    description: "Прошлый флагман OpenAI. ⚠️ Отключается 01.12.2026 — переходите на GPT Image 2.6 (OpenRouter, умеет прозрачный фон).",
-    paramsSchema: {
-      size: {
-        type: "select",
-        label: "Размер",
-        options: ["1024x1024", "1536x1024", "1024x1536", "1792x1024", "1024x1792"],
-        default: "1024x1024",
-      },
-      quality: {
-        type: "select",
-        label: "Качество",
-        options: ["low", "medium", "high"],
-        default: "medium",
-      },
-      output_format: {
-        type: "select",
-        label: "Формат",
-        options: ["png", "jpeg", "webp"],
-        default: "png",
-      },
-      background: {
-        type: "select",
-        label: "Фон",
-        options: ["opaque", "transparent"],
-        default: "opaque",
-      },
-      moderation: {
-        type: "select",
-        label: "Модерация",
-        options: ["low", "auto"],
-        default: "low",
-        optionLabels: { "low": "low — мягкая", "auto": "auto — стандартная" },
-      },
-    },
-    pricing: {
-      low:    { "1024x1024": 0.009, wide: 0.013 },
-      medium: { "1024x1024": 0.034, wide: 0.050 },
-      high:   { "1024x1024": 0.133, wide: 0.200 },
-    },
-  },
-  {
-    provider: "openai",
-    modelId: "gpt-image-1-mini",
-    displayName: "GPT Image 1 Mini",
-    description: "Бюджетная модель, самая дешёвая от OpenAI. ⚠️ Отключается 01.12.2026 — переходите на GPT Image 2.6 (OpenRouter, умеет прозрачный фон).",
-    paramsSchema: {
-      size: {
-        type: "select",
-        label: "Размер",
-        options: ["1024x1024", "1536x1024", "1024x1536"],
-        default: "1024x1024",
-      },
-      quality: {
-        type: "select",
-        label: "Качество",
-        options: ["low", "medium", "high"],
-        default: "medium",
-      },
-      output_format: {
-        type: "select",
-        label: "Формат",
-        options: ["png", "jpeg", "webp"],
-        default: "png",
-      },
-      background: {
-        type: "select",
-        label: "Фон",
-        options: ["opaque", "transparent"],
-        default: "opaque",
-      },
-      moderation: {
-        type: "select",
-        label: "Модерация",
-        options: ["low", "auto"],
-        default: "low",
-        optionLabels: { "low": "low — мягкая", "auto": "auto — стандартная" },
-      },
-    },
-    pricing: {
-      low:    { "1024x1024": 0.005, wide: 0.006 },
-      medium: { "1024x1024": 0.011, wide: 0.015 },
-      high:   { "1024x1024": 0.036, wide: 0.052 },
     },
   },
 
@@ -167,27 +79,6 @@ export const SEED_MODELS: SeedModel[] = [
       },
     },
     pricing: { perImage: 0.04 },
-  },
-  {
-    provider: "xai",
-    modelId: "grok-imagine-image-quality",
-    displayName: "Grok Imagine Quality",
-    description: "Новый флагман xAI (заменил Pro). Лучшее качество за $0.05/изображение.",
-    paramsSchema: {
-      aspect_ratio: {
-        type: "select",
-        label: "Соотношение сторон",
-        options: ["auto", "1:1", "16:9", "9:16", "4:3", "3:4", "3:2", "2:3", "2:1", "1:2"],
-        default: "1:1",
-      },
-      resolution: {
-        type: "select",
-        label: "Разрешение",
-        options: ["1k", "2k"],
-        default: "1k",
-      },
-    },
-    pricing: { perImage: 0.05 },
   },
   {
     provider: "xai",

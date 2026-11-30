@@ -27,15 +27,6 @@ export const COVER_MODELS: CoverModelOption[] = [
     approxCost: "~$0.04-0.13",
   },
   {
-    id: "openai:gpt-image-1.5",
-    provider: "openai",
-    model: "gpt-image-1.5",
-    label: "OpenAI gpt-image-1.5",
-    hint: "Хорошо с кириллицей, чуть дешевле gpt-image-2.",
-    goodForCyrillic: true,
-    approxCost: "~$0.03-0.13",
-  },
-  {
     id: "openrouter:openai/gpt-5-image",
     provider: "openrouter",
     model: "openai/gpt-5-image",

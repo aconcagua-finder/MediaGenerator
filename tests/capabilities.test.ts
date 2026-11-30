@@ -45,8 +45,9 @@ describe("capabilities — vision", () => {
 describe("capabilities — image input", () => {
   it("supportsImageInput работает для OpenAI gpt-image-*", () => {
     expect(supportsImageInput("openai", "gpt-image-2")).toBe(true)
-    expect(supportsImageInput("openai", "gpt-image-1.5")).toBe(true)
-    expect(supportsImageInput("openai", "gpt-image-1-mini")).toBe(true)
+    // gpt-image-1.5 / 1-mini отключены OpenAI 01.12.2026 (аудит W49)
+    expect(supportsImageInput("openai", "gpt-image-1.5")).toBe(false)
+    expect(supportsImageInput("openai", "gpt-image-1-mini")).toBe(false)
   })
 
   it("supportsImageInput работает для OpenRouter Nano Banana и GPT-image", () => {

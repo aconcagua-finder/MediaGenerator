@@ -44,7 +44,7 @@ export interface OpenRouterImageSpec {
   imageInput: boolean
   /**
    * Поддерживает `background: transparent` в Images API (по `/endpoints`). W47: замена
-   * прозрачного фона `gpt-image-1.5`/`-1-mini`, которые OpenAI отключает 01.12.2026.
+   * прозрачного фона `gpt-image-1.5`/`-1-mini` (OpenAI отключила 01.12.2026, убраны в W49).
    * Живой вызов: gpt-image-2.6-flare и seedream-5-5 отдают PNG с альфа-каналом.
    */
   transparentBackground?: boolean
