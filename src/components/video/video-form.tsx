@@ -1033,11 +1033,10 @@ export function VideoForm({ hasOpenRouterKey, hasFalKey = false, hasElevenLabsKe
           <div className="grid items-end gap-4 sm:grid-cols-2">
             {/* Длительность и разрешение у v2v не задаются: длина = исходнику */}
             {!isV2V && !isA2V && (
-              <ParamSelect
-                label="Длительность"
-                value={String(params.duration)}
-                options={model.durations.map((d) => ({ value: String(d), label: `${d} сек` }))}
-                onChange={(v) => setParam("duration", Number(v))}
+              <DurationInput
+                value={params.duration}
+                allowed={model.durations}
+                onChange={(v) => setParam("duration", v)}
               />
             )}
             {!isV2V && (
@@ -1142,6 +1141,72 @@ export function VideoForm({ hasOpenRouterKey, hasFalKey = false, hasElevenLabsKe
         composeIds={doneVideoIds}
         onCompose={() => router.push(`/video/editor?clips=${doneVideoIds.slice(0, 12).join(",")}`)}
       />
+    </div>
+  )
+}
+
+/** Ближайшая допустимая длительность (при равенстве — меньшая, чтобы речь не растягивалась). */
+function snapDuration(value: number, allowed: number[]): number {
+  if (!allowed.length) return value
+  return allowed.reduce((best, d) => (Math.abs(d - value) < Math.abs(best - value) ? d : best), allowed[0])
+}
+
+interface DurationInputProps {
+  value: number
+  allowed: number[]
+  onChange: (value: number) => void
+}
+
+/**
+ * Длительность любым целым числом секунд из допустимых для модели: поле ввода
+ * и кнопки −/+. Введённое вне списка подтягивается к ближайшему допустимому.
+ */
+function DurationInput({ value, allowed, onChange }: DurationInputProps) {
+  // Пока поле в фокусе — черновик ввода, иначе показываем текущее значение
+  const [editing, setEditing] = useState<string | null>(null)
+  const draft = editing ?? String(value)
+  const idx = allowed.indexOf(value)
+  const min = allowed[0]
+  const max = allowed[allowed.length - 1]
+  const commit = () => {
+    const n = Math.round(Number(draft.replace(",", ".")))
+    const next = Number.isFinite(n) && draft.trim() !== "" ? snapDuration(n, allowed) : value
+    setEditing(null)
+    if (next !== value) onChange(next)
+  }
+  if (allowed.length <= 1) {
+    return <ParamSelect label="Длительность" value={String(value)} options={allowed.map((d) => ({ value: String(d), label: `${d} сек` }))} onChange={() => {}} />
+  }
+  const stepBtn = "flex h-9 w-9 shrink-0 items-center justify-center text-neutral-300 transition hover:bg-white/[0.06] disabled:opacity-30 disabled:hover:bg-transparent"
+  return (
+    <div className="space-y-1.5">
+      <Label className="block text-sm font-medium leading-tight text-neutral-400">
+        Длительность <span className="font-normal text-neutral-500">({min}–{max} сек)</span>
+      </Label>
+      <div className="flex h-9 items-center overflow-hidden rounded-md border border-white/[0.12] bg-white/[0.02]">
+        <button type="button" aria-label="Меньше" className={stepBtn} disabled={idx <= 0} onClick={() => onChange(allowed[idx - 1])}>
+          −
+        </button>
+        <input
+          type="text"
+          inputMode="numeric"
+          aria-label="Длительность, сек"
+          value={draft}
+          onChange={(e) => setEditing(e.target.value.replace(/[^\d.,]/g, ""))}
+          onBlur={commit}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              e.preventDefault()
+              commit()
+            }
+          }}
+          className="h-full w-full min-w-0 bg-transparent text-center text-sm text-white outline-none"
+        />
+        <span className="pr-2 text-sm text-neutral-500">сек</span>
+        <button type="button" aria-label="Больше" className={stepBtn} disabled={idx < 0 || idx >= allowed.length - 1} onClick={() => onChange(allowed[idx + 1])}>
+          +
+        </button>
+      </div>
     </div>
   )
 }

@@ -131,7 +131,7 @@ export const VIDEO_MODELS: VideoModel[] = [
     modes: ["t2v", "i2v"],
     supportsAudio: true,
     russianSpeech: "none",
-    durations: [4, 8, 12],
+    durations: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
     resolutions: ["480p", "720p", "1080p", "4K"],
     aspectRatios: ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9", "9:21"],
     // video_tokens $0.000007 (480p/720p); ByteDance ввёл поресольюшн-тариф:
@@ -147,7 +147,7 @@ export const VIDEO_MODELS: VideoModel[] = [
     modes: ["t2v", "i2v"],
     supportsAudio: false,
     russianSpeech: "none",
-    durations: [4, 8, 12],
+    durations: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
     resolutions: ["720p", "1080p"],
     aspectRatios: ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9", "9:21"],
     price: { perSecond: { "720p": 0.0988, "1080p": 0.1278 } },
@@ -198,7 +198,7 @@ export const VIDEO_MODELS: VideoModel[] = [
     supportsAudio: true,
     russianSpeech: "partial",
     // живой API принимает любое целое 3–15; в форме — опорные значения
-    durations: [3, 5, 8, 10, 12, 15],
+    durations: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
     resolutions: ["360p", "720p", "1080p", "4K"],
     aspectRatios: ["16:9", "9:16"],
     // W46: в pricing_skus только duration_seconds_with_audio_* — тарифа без звука нет,
@@ -231,7 +231,7 @@ export const VIDEO_MODELS: VideoModel[] = [
     modes: ["t2v", "i2v"],
     supportsAudio: true,
     russianSpeech: "partial",
-    durations: [5, 10],
+    durations: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
     resolutions: ["2K"],
     aspectRatios: ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"],
     // duration_seconds $0.13 (плоско, единственное разрешение 2K); отдельная
@@ -247,7 +247,7 @@ export const VIDEO_MODELS: VideoModel[] = [
     modes: ["t2v", "i2v"],
     supportsAudio: false,
     russianSpeech: "none",
-    durations: [5, 10, 15],
+    durations: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
     resolutions: ["480p", "768p"],
     aspectRatios: ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"],
     // duration_seconds_480p $0.05, duration_seconds_768p $0.08
@@ -262,7 +262,7 @@ export const VIDEO_MODELS: VideoModel[] = [
     modes: ["t2v", "i2v"],
     supportsAudio: false,
     russianSpeech: "none",
-    durations: [5, 10],
+    durations: [5, 6, 7, 8, 9, 10],
     resolutions: ["720p"],
     aspectRatios: ["16:9", "9:16"],
     // cents_per_second_output 12 → $0.12/сек
@@ -277,7 +277,7 @@ export const VIDEO_MODELS: VideoModel[] = [
     modes: ["t2v", "i2v"],
     supportsAudio: true,
     russianSpeech: "partial",
-    durations: [5, 10, 15, 20],
+    durations: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
     resolutions: ["720p", "1080p", "2K", "4K"],
     aspectRatios: ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
     // cents_per_second_output 720p 17 → $0.17, 1080p 29 → $0.29, 2K 28 → $0.28,
@@ -307,7 +307,7 @@ export const VIDEO_MODELS: VideoModel[] = [
     modes: ["t2v", "i2v"],
     supportsAudio: true,
     russianSpeech: "partial",
-    durations: [5, 10, 15, 20, 30],
+    durations: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30],
     resolutions: ["480p", "720p", "1080p"],
     aspectRatios: ["16:9", "9:16", "1:1", "4:3", "3:4"],
     // тариф по разрешению (duration_seconds_Xp), звук включён в цену
@@ -322,7 +322,7 @@ export const VIDEO_MODELS: VideoModel[] = [
     modes: ["t2v", "i2v"],
     supportsAudio: true,
     russianSpeech: "partial",
-    durations: [5, 10, 15, 20, 30],
+    durations: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30],
     resolutions: ["480p", "720p", "1080p"],
     aspectRatios: ["16:9", "9:16", "1:1", "4:3", "3:4"],
     // тариф по разрешению (duration_seconds_Xp), звук включён в цену
@@ -337,7 +337,7 @@ export const VIDEO_MODELS: VideoModel[] = [
     modes: ["t2v", "i2v"],
     supportsAudio: false,
     russianSpeech: "none",
-    durations: [4, 8, 12],
+    durations: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
     resolutions: ["720p", "1080p"],
     aspectRatios: ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9", "9:21"],
     price: { perSecond: { "720p": 0.0988, "1080p": 0.1694 } },
@@ -461,7 +461,7 @@ export const VIDEO_MODELS: VideoModel[] = [
     modes: ["t2v", "i2v"],
     supportsAudio: true,
     russianSpeech: "none",
-    durations: [4, 8, 12],
+    durations: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
     resolutions: ["480p", "720p"],
     aspectRatios: ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9", "9:21"],
     // video_tokens вернулся к $0.0000056 (аудит W49, +33%; в W34 дешевел с 0.0000056 до 0.0000042)
@@ -476,7 +476,7 @@ export const VIDEO_MODELS: VideoModel[] = [
     modes: ["t2v", "i2v"],
     supportsAudio: true,
     russianSpeech: "none",
-    durations: [4, 8, 12],
+    durations: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
     resolutions: ["480p", "720p"],
     aspectRatios: ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9", "9:21"],
     // video_tokens $0.0000035 (звук не влияет): 854×480×0.0234375×цена и 1280×720×0.0234375×цена
@@ -491,7 +491,7 @@ export const VIDEO_MODELS: VideoModel[] = [
     modes: ["t2v", "i2v"],
     supportsAudio: true,
     russianSpeech: "none",
-    durations: [4, 8, 12, 16, 20, 30],
+    durations: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30],
     resolutions: ["480p", "720p", "1080p"],
     aspectRatios: ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"],
     // video_tokens $0.0000107 (звук не влияет): 854×480×0.0234375×цена и 1280×720×0.0234375×цена;
@@ -507,7 +507,7 @@ export const VIDEO_MODELS: VideoModel[] = [
     modes: ["t2v", "i2v"],
     supportsAudio: true,
     russianSpeech: "none",
-    durations: [4, 8, 12, 16, 20, 30],
+    durations: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30],
     resolutions: ["480p", "720p"],
     aspectRatios: ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"],
     // video_tokens $0.000007 (звук не влияет): 854×480×0.0234375×цена и 1280×720×0.0234375×цена.
@@ -523,7 +523,7 @@ export const VIDEO_MODELS: VideoModel[] = [
     modes: ["t2v", "i2v"],
     supportsAudio: false,
     russianSpeech: "none",
-    durations: [5, 10],
+    durations: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
     resolutions: ["480p", "720p", "1080p"],
     aspectRatios: ["16:9", "9:16", "1:1", "4:3", "3:4", "3:2", "2:3"],
     price: { perSecond: { "480p": 0.08, "720p": 0.14, "1080p": 0.25 } },
@@ -537,7 +537,7 @@ export const VIDEO_MODELS: VideoModel[] = [
     modes: ["t2v", "i2v"],
     supportsAudio: false,
     russianSpeech: "none",
-    durations: [5, 10, 15],
+    durations: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
     resolutions: ["480p", "720p", "1080p"],
     aspectRatios: ["16:9", "9:16", "1:1", "4:3", "3:4", "3:2", "2:3"],
     // cents_per_video_output_second_*: 480p 2, 720p 3, 1080p 14; cents_per_image_input 1 —
@@ -553,7 +553,7 @@ export const VIDEO_MODELS: VideoModel[] = [
     modes: ["t2v", "i2v"],
     supportsAudio: false,
     russianSpeech: "none",
-    durations: [5, 10],
+    durations: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
     resolutions: ["480p", "720p"],
     aspectRatios: ["16:9", "9:16", "1:1", "4:3", "3:4", "3:2", "2:3"],
     price: { perSecond: { "480p": 0.05, "720p": 0.07 } },
@@ -567,14 +567,14 @@ export const VIDEO_MODELS: VideoModel[] = [
     supportsAudio: false,
     builtInAudio: true,
     russianSpeech: "partial",
-    durations: [5, 10, 15],
+    durations: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
     resolutions: ["480p", "768p", "1080p", "2K"],
     aspectRatios: ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"],
     // duration_seconds_480p $0.02, _768p $0.036, _1080p $0.10 (W46), _2k $0.10 (W43: 768p 0.03→0.036,
     // 2K 0.09→0.10); reference_duration_seconds_* (с референсами) дороже, плюс
     // reference_input_images $0.04 — в оценку за секунду не входит. W46: API принимает до 30 сек,
     // появились long_duration_seconds_* (480p $0.045, 768p $0.075, 1080p/2K $0.105); порог «длинного»
-    // клипа не опубликован, поэтому длительности в реестре остаются 5/10/15.
+    // клипа не опубликован, поэтому длительности в реестре ограничены 15 сек.
     price: { perSecond: { "480p": 0.02, "768p": 0.036, "1080p": 0.1, "2K": 0.1 } },
     isNew: true,
   },
@@ -752,7 +752,7 @@ export function defaultVideoParams(model: VideoModel): {
   generate_audio: boolean
 } {
   return {
-    duration: model.durations[0] ?? 0,
+    duration: model.durations.includes(5) ? 5 : (model.durations[0] ?? 0),
     resolution: model.resolutions.includes("720p") ? "720p" : (model.resolutions[0] ?? ""),
     aspect_ratio: model.aspectRatios.includes("16:9") ? "16:9" : (model.aspectRatios[0] ?? ""),
     generate_audio: model.supportsAudio,
