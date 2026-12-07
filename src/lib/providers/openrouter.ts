@@ -48,7 +48,6 @@ const CHAT_COMPLETIONS_MODELS = new Set<string>([
   "google/gemini-3-pro-image-preview",
   "google/gemini-2.5-flash-image",
   "openai/gpt-5-image",
-  "openai/gpt-5-image-mini",
   "openai/gpt-5.4-image-2",
   "black-forest-labs/flux.2-pro",
   "black-forest-labs/flux.2-max",

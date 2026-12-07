@@ -209,27 +209,6 @@ export const SEED_MODELS: SeedModel[] = [
   },
   {
     provider: "openrouter",
-    modelId: "openai/gpt-5-image-mini",
-    displayName: "GPT-5 Image Mini",
-    description: "OpenAI Mini — бюджетная генерация через OpenRouter.",
-    paramsSchema: {
-      aspect_ratio: {
-        type: "select",
-        label: "Соотношение сторон",
-        options: ["1:1", "2:3", "3:2", "3:4", "4:3", "9:16", "16:9"],
-        default: "1:1",
-      },
-      image_size: {
-        type: "select",
-        label: "Размер",
-        options: ["1K", "2K"],
-        default: "1K",
-      },
-    },
-    pricing: { perImage: 0.04 },
-  },
-  {
-    provider: "openrouter",
     modelId: "openai/gpt-5.4-image-2",
     displayName: "GPT-5.4 Image 2",
     description: "OpenAI через OpenRouter — новейшая GPT Image. Лучшее качество и кириллица в семействе.",

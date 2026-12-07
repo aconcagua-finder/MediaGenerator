@@ -21,7 +21,8 @@
  *  - tencent/hy-world-2.1-panorama: только 360°-панорама без параметров, просмотра панорам нет (W47);
  *  - *-preview, у которых есть GA, дубли прямых провайдеров и openrouter/auto*.
  *
- * Убраны: inclusionai/ming-image-0.1-design — пропала с OpenRouter (404, W43),
+ * Убраны: inclusionai/ming-image-0.1-design — пропала с OpenRouter (404, W43);
+ * microsoft/mai-image-2.5 и -2.5-pro — пропали из /models, /endpoints пустой (W50),
  * строка в model_registry деактивируется через RETIRED_OPENROUTER_MODELS.
  */
 
@@ -112,6 +113,18 @@ export const OPENROUTER_IMAGE_SPECS: OpenRouterImageSpec[] = [
     sizes: ["1K", "2K", "4K"],
     // SKU по тирам: 1k 0.048, 2k 0.10, 4k 0.607 (сейчас OpenRouter списывает вдвое меньше прайса)
     price: { bySize: { "1K": 0.048, "2K": 0.1, "4K": 0.607 } },
+    imageInput: true,
+  },
+  {
+    modelId: "black-forest-labs/flux-3-1-image",
+    displayName: "FLUX 3.1 Image",
+    description: "Black Forest Labs — FLUX 3.1 (03.12.2026): генерация и правка по референсам (до 10), режимы high (качество, текст) и low (быстро). Дешевле FLUX.3 в 3–4 раза. Цена в форме — для high.",
+    aspects: A_WIDE,
+    sizes: ["1K", "2K", "4K"],
+    quality: { options: ["high", "low"], default: "high" },
+    // SKU W50: high 1K 0.015 / 2K 0.03 / 4K 0.14; low 1K 0.0075 / 2K 0.02 / 4K 0.055.
+    // Есть ещё тиры 1.5K/2.5K/3.5K — в форму не выводим (курированный список).
+    price: { bySize: { "1K": 0.015, "2K": 0.03, "4K": 0.14 } },
     imageInput: true,
   },
   {
@@ -362,25 +375,6 @@ export const OPENROUTER_IMAGE_SPECS: OpenRouterImageSpec[] = [
     price: { perImage: 0.0103 },
     imageInput: true,
     transparentBackground: true,
-  },
-  {
-    modelId: "microsoft/mai-image-2.5",
-    displayName: "MAI-Image 2.5",
-    description: "Microsoft AI — MAI-Image 2.5: генерация и правка, ~1K.",
-    aspects: A_MAI,
-    sizes: [],
-    // 1024 токена на изображение (измерено на 2.6 Flash) × $0.000047
-    price: { perImage: 0.048 },
-    imageInput: true,
-  },
-  {
-    modelId: "microsoft/mai-image-2.5-pro",
-    displayName: "MAI-Image 2.5 Pro",
-    description: "Microsoft AI — старшая MAI-Image 2.5, максимум качества. Дорогая.",
-    aspects: A_MAI,
-    sizes: [],
-    price: { perImage: 0.111 },
-    imageInput: true,
   },
   {
     modelId: "microsoft/mai-image-2.6",
