@@ -92,8 +92,6 @@ export function calculateCost(
         pricePerImage = t[sz] || 0.08
       } else if (model.includes("gpt-5.4-image-2")) {
         pricePerImage = 0.12
-      } else if (model.includes("gpt-5-image-mini")) {
-        pricePerImage = 0.04
       } else if (model.includes("gpt-5-image")) {
         pricePerImage = 0.10
       } else {

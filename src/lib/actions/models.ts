@@ -18,6 +18,9 @@ const RETIRED_OPENROUTER_MODELS = [
   "google/gemini-3.1-flash-image-preview", // → google/gemini-3.1-flash-image (Nano Banana 2 GA)
   "google/gemini-3-pro-image-preview", // → google/gemini-3-pro-image (Nano Banana Pro GA)
   "inclusionai/ming-image-0.1-design", // пропала с OpenRouter (404, аудит W43)
+  "microsoft/mai-image-2.5", // пропала с OpenRouter, /endpoints пустой (аудит W50)
+  "microsoft/mai-image-2.5-pro", // то же (аудит W50)
+  "openai/gpt-5-image-mini", // то же (аудит W50)
 ]
 
 /**

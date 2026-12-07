@@ -3,7 +3,7 @@
  * Все они вызываются через единый OpenRouter endpoint (chat/completions),
  * поэтому достаточно одного API-ключа OpenRouter.
  *
- * Цены и контекстные окна проверены через openrouter.ai/api/v1/models — 23.11.2026 (W48).
+ * Цены и контекстные окна проверены через openrouter.ai/api/v1/models — 07.12.2026 (W50).
  */
 
 export interface TextModel {
@@ -240,7 +240,7 @@ export const TEXT_MODELS: TextModel[] = [
     category: "smart",
     contextTokens: 1_049_000,
     // Живой /models W43. У Perplexity цена Argon «вводная до 30.11.2026» — следить за дрейфом.
-    pricing: { input: 2.0, output: 10.0 },
+    pricing: { input: 4.0, output: 20.0 },
     isNew: true,
     streaming: true,
     supportsVision: true,
@@ -253,7 +253,7 @@ export const TEXT_MODELS: TextModel[] = [
     category: "smart",
     contextTokens: 1_049_000,
     // Живой /models W47: $2/$10, как у Argon. Живой вызов с temperature 200.
-    pricing: { input: 2.0, output: 10.0 },
+    pricing: { input: 4.0, output: 20.0 },
     isNew: true,
     streaming: true,
     supportsVision: true,
@@ -494,7 +494,7 @@ export const TEXT_MODELS: TextModel[] = [
     // W42: дефолт /models сместился с реселлера ($0.05/$1.2) на нативный DeepSeek $0.15/$0.60.
     // W43: снова реселлер — $0.04/$0.08 (нативный тариф DeepSeek теперь у снапшота -1017).
     // W44: $0.02/$1.00; W45: $0.045/$0.50; W46: $0.051/$0.567; W47: $0.14/$0.42; W48: $0.0498/$0.1992.
-    pricing: { input: 0.051, output: 0.567 },
+    pricing: { input: 0.0503, output: 0.48 },
     isNew: true,
     streaming: true,
     supportsVision: true,

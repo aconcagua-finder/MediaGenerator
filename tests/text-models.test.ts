@@ -19,7 +19,7 @@ describe("реестр текстовых моделей", () => {
     expect(getTextModel("openai/gpt-6-luna")?.pricing).toEqual({ input: 0.1, output: 0.5 })
     expect(getTextModel("anthropic/claude-fable-5.1")?.pricing).toEqual({ input: 10.0, output: 50.0 })
     expect(getTextModel("google/gemini-3.8-flash")?.pricing).toEqual({ input: 0.825, output: 4.125 })
-    expect(getTextModel("google/gemini-4-argon")?.pricing).toEqual({ input: 2.0, output: 10.0 })
+    expect(getTextModel("google/gemini-4-argon")?.pricing).toEqual({ input: 4.0, output: 20.0 })
     expect(getTextModel("x-ai/grok-4.7")?.pricing).toEqual({ input: 2.0, output: 6.0 })
     expect(getTextModel("qwen/qwen3.8-max-0902")?.vendor).toBe("qwen")
   })
@@ -28,7 +28,7 @@ describe("реестр текстовых моделей", () => {
     const { supportsVision } = await import("@/lib/capabilities")
     const expected: Record<string, { input: number; output: number }> = {
       "anthropic/claude-fable-5.2": { input: 8.0, output: 40.0 },
-      "google/gemini-4-carbon": { input: 2.0, output: 10.0 },
+      "google/gemini-4-carbon": { input: 4.0, output: 20.0 },
       "google/gemini-4-hydrogen": { input: 1.5, output: 7.5 },
       "qwen/qwen4-max": { input: 1.425, output: 4.275 },
     }

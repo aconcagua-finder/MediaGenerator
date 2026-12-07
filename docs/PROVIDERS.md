@@ -117,7 +117,6 @@
 | Gemini 3 Pro Image | `google/gemini-3-pro-image` | $0.08 |
 | Gemini 2.5 Flash Image ⚠️ off 02.10.2026 | `google/gemini-2.5-flash-image` | $0.039 |
 | GPT-5 Image | `openai/gpt-5-image` | $0.10 |
-| GPT-5 Image Mini | `openai/gpt-5-image-mini` | $0.04 |
 | GPT-5.4 Image 2 | `openai/gpt-5.4-image-2` | $0.12 |
 | FLUX.2 Pro | `black-forest-labs/flux.2-pro` | $0.03 |
 | FLUX.2 Max | `black-forest-labs/flux.2-max` | $0.07 |
@@ -186,6 +185,7 @@
 | GPT Image 2.5 Sunburst | `openai/gpt-image-2.5-sunburst` | $0.12 | — | да |
 | GPT Image 2.5 Flare | `openai/gpt-image-2.5-flare` | $0.12 | — | да |
 | FLUX.3 Image | `black-forest-labs/flux-3-image` | 1K $0.048 / 2K $0.1 / 4K $0.607 | 1K/2K/4K | да |
+| FLUX 3.1 Image (W50) | `black-forest-labs/flux-3-1-image` | high: 1K $0.015 / 2K $0.03 / 4K $0.14 (low: $0.0075 / $0.02 / $0.055) | 1K/2K/4K | да |
 | FLUX.3 Image Klein (W43) | `black-forest-labs/flux-3-image-klein` | 1K $0.009 / 2K $0.014 / 4K $0.036 | 1K/2K/4K | да |
 | Seedream 5.0 Pro | `bytedance-seed/seedream-5-0-pro` | 1K $0.045 / 2K $0.09 | 1K/2K | да |
 | Seedream 5.0 Lite | `bytedance-seed/seedream-5-0-lite` | $0.035 | 2K/4K | да |
@@ -206,8 +206,6 @@
 | Recraft V4.1 Utility Pro | `recraft/recraft-v4.1-utility-pro` | $0.21 | — | да |
 | Recraft V4.1 Вектор (SVG) | `recraft/recraft-v4.1-vector` | $0.08 | — | да |
 | Recraft V4.1 Pro Вектор (SVG) | `recraft/recraft-v4.1-pro-vector` | $0.3 | — | да |
-| MAI-Image 2.5 | `microsoft/mai-image-2.5` | $0.048 | — | да |
-| MAI-Image 2.5 Pro | `microsoft/mai-image-2.5-pro` | $0.111 | — | да |
 | MAI-Image 2.6 | `microsoft/mai-image-2.6` | $0.039 | — | да |
 | MAI-Image 2.6 Flash | `microsoft/mai-image-2.6-flash` | $0.0195 | — | да |
 | Krea 2 Large | `krea/krea-2-large` | $0.06 | — | да |
@@ -533,6 +531,31 @@ $0.048 (OpenRouter сейчас даёт скидку 50%). Цены Gemini-по
 >   прошла, но модель всё ещё Active. Sonnet 4.5 уходит 30.11.2026 — в реестре нет.
 > - **Perplexity:** даты отключения Sonar Chat Completions в changelog нет; 24.10 из Agent API уходят GPT-5.x — не касается.
 > - **Дубли цен:** `OPENAI_PRICING` (reddit-search), `PERPLEXITY_PRICING`, `cover-models.ts` совпадают с живыми ценами.
+
+> **Аудит 2026-W50 (07.12.2026).**
+> - **Механический дифф.** Видео: 30 id, состав тот же, что в W49 — новых нет, пропавших нет. Вне реестра — прежние
+>   осознанные пропуски (`heygen/*` аватары, `gemini-omni-1.1-flash` — с 03.12 переводится на 1.2, `flux-video-edit`,
+>   `flux-video-upscale`). Картинки: 70 id (было 74). **Добавлена** `black-forest-labs/flux-3-1-image` (FLUX 3.1, 03.12.2026,
+>   `/endpoints` 200 status 0): режим `quality` high/low, тиры 1K–4K, до 10 референсов. ❗ **Убраны** `microsoft/mai-image-2.5`,
+>   `-2.5-pro` и `openai/gpt-5-image-mini`: пропали из `/models`, `/endpoints` отдаёт пустой список; строки `model_registry`
+>   гасятся через `RETIRED_OPENROUTER_MODELS`. **Пропущены:** `recraft/recraft-v2` (новый слаг, но это старое поколение Recraft,
+>   V4/V4.1 в реестре лучше), прежние пропуски (`minimax-h3-image-highspeed`, `hy-world-2.1-panorama`, `qwen-image-2.1-pro`,
+>   `krea/k3-edit`, Recraft V4 Styles, дубли прямых провайдеров `openai/gpt-image-2`, `recraft-v3`, `flux.2-klein-4b`,
+>   Gemini `*-preview`, `openrouter/auto*`). Текст: новый `qwen/qwen4-35b-a3b` (03.12, $0.06/$0.36) — пропущен: малая
+>   open-weights модель, в «быстрых» уже есть `qwen3.8-flash` и `gpt-6-luna`.
+> - **Чат:** ❗ `gemini-4-argon` и `gemini-4-carbon` на стандартном тарифе теперь $4/$20 (было $2/$10; $2/$10 осталось
+>   только у flex-эндпоинта AI Studio) — обновлено. Дрейф `deepseek-v4.1-flash` $0.051/$0.567 → $0.0503/$0.48. Остальные
+>   цены совпадают. ⏳ `gpt-5-mini` — OpenAI отключает **11.12.2026** (замена `gpt-6.1-terra`); модель ещё жива, оставлена
+>   с предупреждением в описании, убрать в W51.
+> - **Картинки:** FLUX.2 pro/max/flex, Seedream 4.5, все Gemini-слаги — `/endpoints` 200, status 0. Google:
+>   `gemini-3.1-flash-image` deprecated без даты отключения (замена `gemini-nano-banana-2.1`), `gemini-2.5-flash-image` —
+>   15.03.2027. OpenAI: `gpt-image-1.5`/`-1-mini` отключены 01.12 (убраны в W49). ⏳ Сторонние трекеры называют 10.02.2027
+>   для `gpt-image-2` — на официальной странице не подтверждено, проверять. xAI/BFL/Recraft: новых депрекейшенов нет.
+> - **Видео:** изменений нет; xAI новее `grok-imagine-video-1.5` на OpenRouter нет (есть `-1.5-lite`, она в реестре).
+> - **Классификатор:** `claude-sonnet-4.6` в API Active, отключение не раньше 17.02.2027 (из приложений Claude уходит
+>   08.12 — на API не влияет).
+> - **Публикации:** `PERPLEXITY_PRICING` совпадает с `perplexity/*` на OpenRouter; Sonar Chat Completions жив (401 без ключа,
+>   не 404/410). `OPENAI_PRICING` (reddit-search) совпадает с `text-models.ts`. Обложки — слаги живы, убранные модели не использовались.
 
 > **Аудит 2026-W49 (30.11.2026).**
 > - **Механический дифф.** Видео: 30 id (было 33). ❗ **Убраны** `kwaivgi/kling-v3.0-pro`, `kwaivgi/kling-v3.0-std`,

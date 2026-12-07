@@ -74,7 +74,6 @@ export const IMAGE_INPUT_MODELS: Record<string, string[]> = {
     "google/gemini-3-pro-image",
     "google/gemini-2.5-flash-image",
     "openai/gpt-5-image",
-    "openai/gpt-5-image-mini",
     "openai/gpt-5.4-image-2",
     // Images API (input_references)
     ...OPENROUTER_IMAGE_INPUT_IDS,
