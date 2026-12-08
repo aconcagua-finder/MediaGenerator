@@ -18,6 +18,7 @@ import {
   voiceEngineNoKeyMessage,
   voicePresetTitle,
   defaultVoiceSettingsFor,
+  ELEVENLABS_VOICE_CHANGE_SEED,
   type VoiceChangeEngine,
   type VoiceSourceKind,
 } from "@/lib/providers/voice-change-models"
@@ -276,6 +277,7 @@ async function runElevenLabs(ctx: {
     voice: voice.id,
     voice_name: voice.name,
     voice_settings: settings,
+    voice_seed: ELEVENLABS_VOICE_CHANGE_SEED,
     sample_source_id: null,
     ...(opts.parentGenerationId ? { parent_generation_id: opts.parentGenerationId } : {}),
   }
@@ -296,6 +298,7 @@ async function runElevenLabs(ctx: {
       audio: ctx.audioBuffer,
       settings,
       modelId: engine.endpoint,
+      seed: ELEVENLABS_VOICE_CHANGE_SEED,
     })
     const convertedKey = `video-sources/${genId}/converted.mp3`
     await upload(convertedKey, converted.buffer, "audio/mpeg")

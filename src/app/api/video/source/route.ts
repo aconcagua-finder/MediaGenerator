@@ -17,6 +17,7 @@ import { probeFile } from "@/lib/video/probe"
 import { needsFpsNormalize, normalizeSourceFps } from "@/lib/video/source-fps"
 import { buildAudioToMp3Args, runFfmpeg } from "@/lib/video/ffmpeg-audio"
 import {
+  MAX_ACTIVE_SOURCES,
   MAX_SAMPLE_BYTES,
   MAX_SOURCE_BYTES,
   fileExtension,
@@ -27,12 +28,6 @@ import {
 
 export const runtime = "nodejs"
 export const maxDuration = 300
-
-/**
- * Не больше стольких загруженных за сутки источников на пользователя, отдельно
- * по видам. Аудио мелкое, а длинный ролик собирают из кусков по 5–8 секунд
- */
-const MAX_ACTIVE_SOURCES: Record<SourceKind, number> = { video: 20, audio: 60 }
 
 class TooLargeError extends Error {}
 

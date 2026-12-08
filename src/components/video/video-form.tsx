@@ -2,7 +2,7 @@
 
 import { useState, useCallback, useMemo, useEffect, useRef } from "react"
 import { useRouter } from "next/navigation"
-import { Video, Loader2, DollarSign, Volume2, VolumeX, ImagePlus, Wand2, Clapperboard, Mic2, AudioLines } from "lucide-react"
+import { Video, Loader2, DollarSign, Volume2, VolumeX, ImagePlus, Wand2, Clapperboard, Mic2, AudioLines, Library } from "lucide-react"
 import { Label } from "@/components/ui/label"
 import {
   Select,
@@ -14,6 +14,7 @@ import {
 import { PromptInput } from "@/components/generate/prompt-input"
 import { VideoModelSelector } from "./video-model-selector"
 import { SourceUpload, type ReadySource } from "./source-upload"
+import { LibraryAudioPicker } from "./library-audio-picker"
 import { ElevenLabsVoicePicker } from "./elevenlabs-voice-picker"
 import {
   loadVoicePick,
@@ -153,6 +154,7 @@ export function VideoForm({ hasOpenRouterKey, hasFalKey = false, hasElevenLabsKe
   const [source, setSource] = useState<ReadySource | null>(null)
   // «Картинка + звук»: своя дорожка (исходник v2v при переключении вкладок не теряется)
   const [audioSource, setAudioSource] = useState<ReadySource | null>(null)
+  const [audioPickerOpen, setAudioPickerOpen] = useState(false)
   const a2vDuration = audioSource ? a2vDurationSeconds(audioSource.durationSeconds) : 0
   // Переозвучка результата через ElevenLabs (v2v и генерация со звуком): выключено = исходный звук.
   // Голос общий, настройки — свои у записи (v2v) и у сгенерированного звука (t2v/i2v):
@@ -678,7 +680,8 @@ export function VideoForm({ hasOpenRouterKey, hasFalKey = false, hasElevenLabsKe
         })(),
       }
       setJobs((prev) => [job, ...prev])
-      att.clear()
+      // Картинку НЕ сбрасываем, как и промпт: серию роликов делают с одного кадра,
+      // а молча слетевшая картинка превращала следующий запуск в text-to-video с другим персонажем
       toast.success("Запущено", {
         description: isV2V || isA2V
           ? "Обработка видео обычно занимает 1–3 минуты"
@@ -891,6 +894,21 @@ export function VideoForm({ hasOpenRouterKey, hasFalKey = false, hasElevenLabsKe
               title="Загрузите готовую озвучку"
               hint="Голос и интонация останутся вашими, губы подстроятся под них. Лучше всего получаются куски по 5–8 секунд."
             />
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <button
+                type="button"
+                disabled={isSubmitting}
+                onClick={() => setAudioPickerOpen(true)}
+                className="flex h-8 items-center gap-1.5 rounded-md border border-white/[0.12] bg-white/[0.02] px-3 text-xs font-medium text-neutral-200 transition-colors hover:border-x-blue/40 hover:text-white disabled:opacity-40"
+              >
+                <Library className="size-3.5" />
+                {audioSource ? "Взять другую из «Озвучки»" : "Взять из «Озвучки»"}
+              </button>
+              <span className="text-[11px] leading-snug text-neutral-600">
+                Озвучка из библиотеки даёт одинаковый голос во всех роликах
+              </span>
+            </div>
+            <LibraryAudioPicker open={audioPickerOpen} onOpenChange={setAudioPickerOpen} onPicked={setAudioSource} />
           </div>
 
           <PromptInput

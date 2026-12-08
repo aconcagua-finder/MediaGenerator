@@ -151,7 +151,10 @@ export function useImageAttachments(opts: UseImageAttachmentsOptions = {}) {
       const arr = Array.from(files)
       if (arr.length === 0) return
 
-      const currentReady = attachmentsRef.current.filter((a) => a.status !== "error").length
+      // Слот на одну картинку (стартовый кадр видео): новая заменяет прежнюю,
+      // а не упирается в лимит — картинка в форме остаётся после запуска
+      const replacing = maxCount === 1
+      const currentReady = replacing ? 0 : attachmentsRef.current.filter((a) => a.status !== "error").length
       const room = Math.max(0, maxCount - currentReady)
       if (room === 0) {
         toast.error(`Можно прикрепить не более ${maxCount} картинок`)
@@ -190,7 +193,11 @@ export function useImageAttachments(opts: UseImageAttachmentsOptions = {}) {
         toast.info(`Лимит — ${maxCount} картинок. Лишние не добавлены.`)
       }
 
-      setAttachments((prev) => [...prev, ...toAdd])
+      setAttachments((prev) => {
+        if (!replacing) return [...prev, ...toAdd]
+        for (const a of prev) URL.revokeObjectURL(a.previewUrl)
+        return toAdd
+      })
 
       // Параллельно грузим всё, что прошло валидацию
       toAdd.forEach((att, i) => {

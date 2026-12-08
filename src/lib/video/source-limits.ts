@@ -15,6 +15,28 @@ export const MAX_SAMPLE_BYTES = 10 * 1024 * 1024
 export const A2V_MIN_AUDIO_SECONDS = 2
 export const A2V_MAX_AUDIO_SECONDS = 15
 
+/**
+ * Не больше стольких источников за сутки на пользователя, отдельно по видам
+ * (загрузка файла и озвучка из Библиотеки считаются вместе). Аудио мелкое,
+ * а длинный ролик собирают из кусков по 5–8 секунд
+ */
+export const MAX_ACTIVE_SOURCES: Record<SourceKind, number> = { video: 20, audio: 60 }
+
+/**
+ * Почему дорожка не подходит для «Картинка + звук» (null — подходит или длина
+ * неизвестна: тогда решит сервер по ffprobe). Wan берёт от 2 до 15 секунд звука.
+ */
+export function a2vAudioLengthProblem(seconds: number | null | undefined): string | null {
+  if (typeof seconds !== "number" || !Number.isFinite(seconds) || seconds <= 0) return null
+  if (seconds < A2V_MIN_AUDIO_SECONDS - 0.05) {
+    return `Короче ${A2V_MIN_AUDIO_SECONDS} секунд: нужна дорожка от ${A2V_MIN_AUDIO_SECONDS} до ${A2V_MAX_AUDIO_SECONDS} секунд`
+  }
+  if (seconds > A2V_MAX_AUDIO_SECONDS + 0.05) {
+    return `Длиннее ${A2V_MAX_AUDIO_SECONDS} секунд: модель берёт до ${A2V_MAX_AUDIO_SECONDS} секунд звука. Разбейте текст на части и озвучьте каждую отдельно`
+  }
+  return null
+}
+
 /** Длина видео по длине дорожки: целые секунды, хвост короче 0.1 сек не округляем вверх */
 export function a2vDurationSeconds(audioSeconds: number): number {
   const rounded = Math.ceil(audioSeconds - 0.1)
