@@ -192,6 +192,7 @@
 | Seedream 5.0 Flash | `bytedance-seed/seedream-5-0-flash` | $0.018 | 1K/2K | да |
 | Grok Imagine Image 2.0 | `x-ai/grok-imagine-image-2.0` | 1K $0.06 / 2K $0.08 | 1K/2K | да |
 | Nano Banana 2.1 | `google/gemini-nano-banana-2.1` | 1K $0.034 / 2K $0.051 / 4K $0.113 | 1K/2K/4K | да |
+| Nano Banana 3 (W51) | `google/gemini-nano-banana-3` | 1K $0.034 / 2K $0.051 / 4K $0.113 (8K ~$0.34 не выводим) | 1K/2K/4K | да |
 | Qwen Image 3 | `qwen/qwen-image-3` | 1K $0.03 / 2K $0.03 | 1K/2K | да |
 | Qwen Image 3 Pro | `qwen/qwen-image-3-pro` | 1K $0.04 / 2K $0.075 | 1K/2K | да |
 | Qwen Image 2.1 Turbo (W43) | `qwen/qwen-image-2.1-turbo` | $0.0184 | 1K/2K | да |
@@ -532,6 +533,31 @@ $0.048 (OpenRouter сейчас даёт скидку 50%). Цены Gemini-по
 > - **Perplexity:** даты отключения Sonar Chat Completions в changelog нет; 24.10 из Agent API уходят GPT-5.x — не касается.
 > - **Дубли цен:** `OPENAI_PRICING` (reddit-search), `PERPLEXITY_PRICING`, `cover-models.ts` совпадают с живыми ценами.
 
+> **Аудит 2026-W51 (14.12.2026).**
+> - **Механический дифф.** Видео: 33 id (было 30). **Добавлены** `black-forest-labs/flux-3-1-video` (09.12, t2v/i2v по
+>   первому кадру, 5–20 сек, до 4K, со звуком; параметр `quality` low/high сервис не передаёт — оценка по high,
+>   до 23.12 у BFL скидка 50%), `alibaba/happywan` и `alibaba/happywan-prime` (07.12, t2v/i2v по первому/последнему кадру,
+>   2–45 сек, 480p–1080p, со звуком; тарифы как у Wan 3.0 / Wan 3.0 Prime; задачи edit/extend по входному видео не используем).
+>   Вне реестра — прежние осознанные пропуски (`heygen/heygen-avatar-6(-turbo)`, `heygen/avatar-iv` — аватары;
+>   `gemini-omni-1.1-flash` — в реестре 1.2; `flux-video-edit`/`flux-video-upscale` — нужно видео на вход).
+>   Картинки: 77 id. **Добавлена** `google/gemini-nano-banana-3` (08.12, преемник 2.1, №1 Design Arena по правкам,
+>   $30/1М image-токенов как у 2.1, до 14 референсов, `background: transparent`; 8K и форматы 1:4/4:1/1:8/8:1 не выводим).
+>   **Пропущены** (как в W50): `recraft/recraft-v2`, `minimax-h3-image-highspeed`, `hy-world-2.1-panorama`, `qwen-image-2.1-pro`,
+>   `krea/k3-edit`, Recraft V4 Styles, `*:batch`, дубли прямых провайдеров (`openai/gpt-image-2`, `recraft-v3`, `flux.2-klein-4b`),
+>   Gemini `*-preview`, `openrouter/auto*`. Текст (семейства реестра): **добавлена** `openai/gpt-6.3-astra` (11.12, $8/$40 до 272K
+>   входа, 1.05M контекста, vision+аудио); 6.2 Astra помечена «прошлый флагман». Пропущены `gpt-6.3-astra:batch`,
+>   `qwen/qwen4-35b-a3b` (W50), прочие `*:batch`/`*-pro`/старые снапшоты.
+> - **Чат:** ❗ **убран `openai/gpt-5-mini`** — OpenAI отключила 11.12.2026 (на OpenRouter остался только Azure-роут); также
+>   убран из `capabilities.ts` и `OPENAI_PRICING`. Дрейф `deepseek-v4-pro` $0.9/$1.5 → $0.8232/$1.5534. Остальные цены совпадают.
+> - **Картинки:** ⏳ `gpt-image-2` (прямой OpenAI) — теперь в официальной таблице депрекейшенов: отключение **10.02.2027**,
+>   замена `gpt-image-2.6-sunburst`/`-flare` (у Azure — 21.04.2027). Модель пока жива, в W52–W05 мигрировать дефолты.
+>   Google/xAI/BFL/Recraft: новых дат отключения нет.
+> - **Видео:** ❗ HeyGen Video 1 подешевел: 768p $0.036 → $0.035, 1080p/2K $0.10 → $0.075, `reference_*` и `long_*` ниже;
+>   «длинный» тариф сравнялся с обычным, поэтому длительности расширены до 30 сек (`supported_durations` 5–30). xAI:
+>   новее `grok-imagine-video-1.5` на OpenRouter нет.
+> - **Классификатор:** `claude-sonnet-4.6` в API Active (legacy), отключение не раньше 17.02.2027.
+> - **Публикации:** `OPENAI_PRICING` дополнен `gpt-6.3-astra`, `gpt-5-mini` убран; `PERPLEXITY_PRICING` и обложки без изменений.
+
 > **Аудит 2026-W50 (07.12.2026).**
 > - **Механический дифф.** Видео: 30 id, состав тот же, что в W49 — новых нет, пропавших нет. Вне реестра — прежние
 >   осознанные пропуски (`heygen/*` аватары, `gemini-omni-1.1-flash` — с 03.12 переводится на 1.2, `flux-video-edit`,
@@ -869,10 +895,11 @@ Gemini 3 Flash, Gemini 3.5 Flash, Gemini 3.1 Pro, Grok 4.3, Grok 4.20).
 Reddit-обсуждений: запускается web-search-tool, модель сама ходит
 по тредам и возвращает структурированный отчёт.
 
-Модели — те же, что используются в чате (`gpt-5.4`, `gpt-5.5`, `gpt-5-mini`).
+Модели — те же, что используются в чате (`gpt-5.4`, `gpt-5.5`, GPT-6.x). `gpt-5-mini` убран в W51 (OpenAI отключила 11.12.2026).
 Учёт стоимости — по `input_tokens` / `output_tokens` из ответа.
 
-> ⏳ **`gpt-5-mini` — на исходе.** Датированный снапшот `gpt-5-mini-2025-08-07`
+> ✅ **W51: `gpt-5-mini` убран** из `OPENAI_PRICING`, чата и capabilities (все рубрики на `gpt-5.4`). История:
+> **`gpt-5-mini` — на исходе.** Датированный снапшот `gpt-5-mini-2025-08-07`
 > отключается **11.12.2026**. ❗ Замена в таблице депрекейшенов OpenAI теперь —
 > **`gpt-5.6-terra`** (в W31 значилась `gpt-5.4-mini`; сверено W32: вся базовая
 > линейка gpt-5 / -mini / -nano / -pro уходит на GPT-5.6 Sol/Terra/Luna).
@@ -912,10 +939,13 @@ Reddit-обсуждений: запускается web-search-tool, модел�
 | `minimax/hailuo-3` | оба | да³ | 5/10 | 2K | ~0.13 |
 | `runway/gen-4.5` | оба | нет | 5/10 | 720p | ~0.12 |
 | `black-forest-labs/flux-3-video` | оба | да⁴ | 5/10/15/20 | 720p/1080p/2K/4K | ~0.17–0.41 |
+| `black-forest-labs/flux-3-1-video` (W51) | оба | да⁴ | 5–20 | 720p/1080p/2K/4K | ~0.12–0.41 (high) |
 | `minimax/hailuo-3-max` | оба | нет | 5/10/15 | 480p/768p | ~0.05–0.08 |
 | `minimax/hailuo-2.3` | оба | нет | 6/10 | 1080p | ~0.082 |
 | `alibaba/wan-3.0` | оба | да | 5–30 | 480p/720p/1080p | ~0.10 |
 | `alibaba/wan-3.0-prime` | оба | да | 5–30 | 480p/720p/1080p | ~0.14 |
+| `alibaba/happywan` (W51) | оба | да | 2–45 | 480p/720p/1080p | ~0.05–0.20 |
+| `alibaba/happywan-prime` (W51) | оба | да | 2–45 | 480p/720p/1080p | ~0.068–0.28 |
 | `bytedance/seedance-2.5` | оба | да | 4–30 | 480p/720p/1080p (W49) | ~0.10–0.57 |
 | `bytedance/seedance-2.5-flash` (W48) | оба | да | 4–30 | 480p/720p | ~0.067–0.15 |
 | `bytedance/seedance-2.0-fast` | оба | да | 4/8/12 | 480p/720p | ~0.054–0.12 (W49) |
@@ -923,7 +953,7 @@ Reddit-обсуждений: запускается web-search-tool, модел�
 | `x-ai/grok-imagine-video` | оба | нет | 5/10 | 480p/720p | ~0.06 |
 | `x-ai/grok-imagine-video-1.5` | оба² | нет² | 5/10 | 480p/720p/1080p | ~0.08–0.25 |
 | `x-ai/grok-imagine-video-1.5-lite` | оба | нет | 5/10/15 | 480p/720p/1080p | ~0.02–0.14 |
-| `heygen/heygen-video-1` | оба | встроен⁵ | 5/10/15 | 480p/768p/1080p/2K | ~0.02–0.10 |
+| `heygen/heygen-video-1` | оба | встроен⁵ | 5–30 (W51) | 480p/768p/1080p/2K | ~0.02–0.075 (W51) |
 | `google/gemini-omni-1.2-flash` (W46) | оба | да (в цене) | 3/5/8/10/12/15 | 360p/720p/1080p/4K | ~0.023–0.209 |
 | `tbc/mischief-1` | только i2v | нет | 3/5 | 480p/720p (16:9) | ~0.005–0.01 |
 

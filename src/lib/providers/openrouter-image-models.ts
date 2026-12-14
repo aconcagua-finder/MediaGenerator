@@ -19,6 +19,7 @@
  *  - minimax/minimax-h3-image-highspeed: та же модель вдвое дороже, выигрыш только в скорости (W47);
  *  - recraft/recraft-v4.1-flash-v2:free: бесплатный дубль с лимитами (W47);
  *  - tencent/hy-world-2.1-panorama: только 360°-панорама без параметров, просмотра панорам нет (W47);
+ *  - recraft/recraft-v2: новый слаг, но старое поколение Recraft — V4/V4.1 лучше (W50);
  *  - *-preview, у которых есть GA, дубли прямых провайдеров и openrouter/auto*.
  *
  * Убраны: inclusionai/ming-image-0.1-design — пропала с OpenRouter (404, W43);
@@ -208,6 +209,19 @@ export const OPENROUTER_IMAGE_SPECS: OpenRouterImageSpec[] = [
     // (4K раньше ошибочно оценивали как у Lite — $0.076)
     price: { bySize: { "1K": 0.034, "2K": 0.051, "4K": 0.113 } },
     imageInput: true,
+  },
+  {
+    modelId: "google/gemini-nano-banana-3",
+    displayName: "Nano Banana 3",
+    description: "Google — Nano Banana 3 (08.12.2026): преемник Nano Banana 2.1, №1 в рейтинге правок Design Arena. До 14 референсов, прозрачный фон. Цена как у 2.1.",
+    aspects: A_WIDE,
+    // W51: /images/models даёт ещё 8K (~$0.34) и сверхширокие 1:4/4:1/1:8/8:1 — в форму
+    // не выводим (8K нет ни у одной модели сервиса, курированный список форматов)
+    sizes: ["1K", "2K", "4K"],
+    // $30/1М выходных image-токенов (/endpoints W51, как у 2.1): 1K $0.0336 / 2K $0.0504 / 4K $0.113
+    price: { bySize: { "1K": 0.034, "2K": 0.051, "4K": 0.113 } },
+    imageInput: true,
+    transparentBackground: true,
   },
 
   // === Qwen ===

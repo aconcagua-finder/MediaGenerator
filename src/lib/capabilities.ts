@@ -29,12 +29,12 @@ export const VISION_TEXT_MODELS = new Set<string>([
   // OpenAI — GPT-5 семейство мультимодальное
   "openai/gpt-5.4",
   "openai/gpt-5.5",
-  "openai/gpt-5-mini",
   "openai/gpt-6.1-sol",
   "openai/gpt-6.1-terra",
   "openai/gpt-6-astra",
   "openai/gpt-6-luna",
   "openai/gpt-6.2-sol",
+  "openai/gpt-6.3-astra",
   "openai/gpt-6.2-astra",
   // Google — Gemini 3.x и 4 все принимают картинки
   "google/gemini-4-argon",
