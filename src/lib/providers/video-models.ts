@@ -287,6 +287,23 @@ export const VIDEO_MODELS: VideoModel[] = [
     isNew: true,
   },
   {
+    id: "black-forest-labs/flux-3-1-video",
+    name: "FLUX 3.1 Video",
+    vendor: "bfl",
+    description: "Black Forest Labs — FLUX 3.1 (09.12.2026): №1 Design Arena в видео по референсам, из текста или первого кадра, до 4K и 20 сек, со звуком. Дешевле FLUX.3 Video. Русская озвучка не подтверждена.",
+    modes: ["t2v", "i2v"],
+    supportsAudio: true,
+    russianSpeech: "partial",
+    durations: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+    resolutions: ["720p", "1080p", "2K", "4K"],
+    aspectRatios: ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
+    // W51: cents_per_second_output_{low|high}_X. Параметр quality (low/high) сервис не
+    // передаёт — оценка по high (дороже): 720p $0.12, 1080p $0.22, 2K $0.28, 4K $0.41
+    // (low: 0.10/0.20/0.26/0.39). До 23.12.2026 у BFL скидка 50% — факт из usage.cost.
+    price: { perSecond: { "720p": 0.12, "1080p": 0.22, "2K": 0.28, "4K": 0.41 } },
+    isNew: true,
+  },
+  {
     id: "minimax/hailuo-2.3",
     name: "Hailuo 2.3",
     vendor: "minimax",
@@ -326,6 +343,37 @@ export const VIDEO_MODELS: VideoModel[] = [
     resolutions: ["480p", "720p", "1080p"],
     aspectRatios: ["16:9", "9:16", "1:1", "4:3", "3:4"],
     // тариф по разрешению (duration_seconds_Xp), звук включён в цену
+    price: { perSecond: { "480p": 0.068, "720p": 0.14, "1080p": 0.28 } },
+    isNew: true,
+  },
+  {
+    id: "alibaba/happywan",
+    name: "HappyWan",
+    vendor: "alibaba",
+    description: "Alibaba — универсальная модель (07.12.2026): из текста или по первому/последнему кадру, самые длинные клипы в сервисе — до 45 сек, от 480p до 1080p, со звуком. Цена как у Wan 3.0. Русская озвучка не гарантирована.",
+    modes: ["t2v", "i2v"],
+    supportsAudio: true,
+    russianSpeech: "partial",
+    durations: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45],
+    resolutions: ["480p", "720p", "1080p"],
+    aspectRatios: ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"],
+    // W51: duration_seconds_Xp, звук включён. Есть ещё задачи edit/extend по входному видео
+    // (input_video_seconds_*) — в сервисе не используются
+    price: { perSecond: { "480p": 0.05, "720p": 0.1, "1080p": 0.2 } },
+    isNew: true,
+  },
+  {
+    id: "alibaba/happywan-prime",
+    name: "HappyWan Prime",
+    vendor: "alibaba",
+    description: "Alibaba — быстрый режим HappyWan: те же возможности (до 45 сек, 480p–1080p, со звуком), генерирует быстрее, но дороже. Русская озвучка не гарантирована.",
+    modes: ["t2v", "i2v"],
+    supportsAudio: true,
+    russianSpeech: "partial",
+    durations: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45],
+    resolutions: ["480p", "720p", "1080p"],
+    aspectRatios: ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"],
+    // W51: duration_seconds_Xp, звук включён (тариф как у Wan 3.0 Prime)
     price: { perSecond: { "480p": 0.068, "720p": 0.14, "1080p": 0.28 } },
     isNew: true,
   },
@@ -562,20 +610,19 @@ export const VIDEO_MODELS: VideoModel[] = [
     id: "heygen/heygen-video-1",
     name: "HeyGen Video",
     vendor: "heygen",
-    description: "HeyGen — универсальная видеомодель: из текста или стартового кадра, клипы 5-15 сек, до 2K. Звук (диалоги, фон, эффекты) генерируется всегда и не отключается. Русская озвучка не подтверждена — лучше проверить.",
+    description: "HeyGen — универсальная видеомодель: из текста или стартового кадра, клипы 5–30 сек, до 2K. Звук (диалоги, фон, эффекты) генерируется всегда и не отключается. Русская озвучка не подтверждена — лучше проверить.",
     modes: ["t2v", "i2v"],
     supportsAudio: false,
     builtInAudio: true,
     russianSpeech: "partial",
-    durations: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+    durations: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30],
     resolutions: ["480p", "768p", "1080p", "2K"],
     aspectRatios: ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"],
-    // duration_seconds_480p $0.02, _768p $0.036, _1080p $0.10 (W46), _2k $0.10 (W43: 768p 0.03→0.036,
-    // 2K 0.09→0.10); reference_duration_seconds_* (с референсами) дороже, плюс
-    // reference_input_images $0.04 — в оценку за секунду не входит. W46: API принимает до 30 сек,
-    // появились long_duration_seconds_* (480p $0.045, 768p $0.075, 1080p/2K $0.105); порог «длинного»
-    // клипа не опубликован, поэтому длительности в реестре ограничены 15 сек.
-    price: { perSecond: { "480p": 0.02, "768p": 0.036, "1080p": 0.1, "2K": 0.1 } },
+    // W51: HeyGen снизил тарифы — duration_seconds_480p $0.02, _768p $0.035, _1080p $0.075, _2k $0.075
+    // (было 0.036/0.10/0.10); long_duration_* теперь равны обычным. reference_duration_seconds_*
+    // (с референсами) дороже, плюс reference_input_images $0.04 — в оценку за секунду не входит.
+    // Раз «длинный» тариф сравнялся с обычным, длительности расширены до 30 сек (supported_durations).
+    price: { perSecond: { "480p": 0.02, "768p": 0.035, "1080p": 0.075, "2K": 0.075 } },
     isNew: true,
   },
   {
@@ -655,15 +702,31 @@ export const VIDEO_PRICING_SKUS: Record<string, Record<string, number>> = {
   "bytedance/seedance-2.5-flash": { video_tokens: 0.000007, video_tokens_without_audio: 0.000007, video_tokens_with_video_input: 0.0000043 },
   "runway/aleph-2": { cents_per_second_output: 28, minimum_cents_per_generation: 56 },
   "heygen/heygen-video-1": {
-    duration_seconds_480p: 0.02, duration_seconds_768p: 0.036, duration_seconds_1080p: 0.1, duration_seconds_2k: 0.1,
-    long_duration_seconds_480p: 0.045, long_duration_seconds_768p: 0.075, long_duration_seconds_1080p: 0.105, long_duration_seconds_2k: 0.105,
-    reference_duration_seconds_480p: 0.07, reference_duration_seconds_768p: 0.1, reference_duration_seconds_1080p: 0.18, reference_duration_seconds_2k: 0.18,
+    duration_seconds_480p: 0.02, duration_seconds_768p: 0.035, duration_seconds_1080p: 0.075, duration_seconds_2k: 0.075,
+    long_duration_seconds_480p: 0.02, long_duration_seconds_768p: 0.035, long_duration_seconds_1080p: 0.075, long_duration_seconds_2k: 0.075,
+    reference_duration_seconds_480p: 0.025, reference_duration_seconds_768p: 0.05, reference_duration_seconds_1080p: 0.08, reference_duration_seconds_2k: 0.095,
+    long_reference_duration_seconds_480p: 0.025, long_reference_duration_seconds_768p: 0.05, long_reference_duration_seconds_1080p: 0.08, long_reference_duration_seconds_2k: 0.095,
     reference_input_images: 0.04,
-    // W47: появились long_reference_* (длинный клип с референсом), в оценку за секунду не входят
-    long_reference_duration_seconds_480p: 0.07, long_reference_duration_seconds_768p: 0.1,
-    long_reference_duration_seconds_1080p: 0.18, long_reference_duration_seconds_2k: 0.18,
   },
   "tbc/mischief-1": { cents_per_video_output_second_480p: 0.5, cents_per_video_output_second_720p: 1 },
+  "alibaba/happywan": {
+    duration_seconds_480p: 0.05, duration_seconds_720p: 0.1, duration_seconds_1080p: 0.2,
+    input_video_seconds_480p: 0.05, input_video_seconds_720p: 0.1, input_video_seconds_1080p: 0.2,
+  },
+  "alibaba/happywan-prime": {
+    duration_seconds_480p: 0.068, duration_seconds_720p: 0.14, duration_seconds_1080p: 0.28,
+    input_video_seconds_480p: 0.0408, input_video_seconds_720p: 0.084, input_video_seconds_1080p: 0.168,
+  },
+  "black-forest-labs/flux-3-1-video": {
+    cents_per_second_output_low_720p: 10, cents_per_second_output_high_720p: 12,
+    cents_per_second_output_low_1080p: 20, cents_per_second_output_high_1080p: 22,
+    cents_per_second_output_low_2k: 26, cents_per_second_output_high_2k: 28,
+    cents_per_second_output_low_4k: 39, cents_per_second_output_high_4k: 41,
+    cents_per_second_reference_low_720p: 11, cents_per_second_reference_high_720p: 13,
+    cents_per_second_reference_low_1080p: 21, cents_per_second_reference_high_1080p: 23,
+    cents_per_second_reference_low_2k: 28, cents_per_second_reference_high_2k: 30,
+    cents_per_second_reference_low_4k: 42, cents_per_second_reference_high_4k: 44,
+  },
   "google/gemini-omni-1.2-flash": {
     duration_seconds_with_audio: 0.104256, duration_seconds_with_audio_4k: 0.208512,
     duration_seconds_with_audio_360p: 0.023172, duration_seconds_with_audio_720p: 0.069504,

@@ -149,10 +149,23 @@ export const TEXT_MODELS: TextModel[] = [
     supportsVision: true,
   },
   {
+    id: "openai/gpt-6.3-astra",
+    name: "GPT-6.3 Astra",
+    vendor: "openai",
+    description: "Новый флагман OpenAI GPT-6.3 (11.12.2026) для самых сложных задач: агентная разработка, инженерия, профессиональная работа. Принимает картинки, файлы и аудио. Цена как у 6.2 — $8/$40.",
+    category: "smart",
+    contextTokens: 1_050_000,
+    // Живой /models W51: $8/$40 (свыше 272K входных токенов — $16/$60, в оценку не входит).
+    pricing: { input: 8.0, output: 40.0 },
+    isNew: true,
+    streaming: true,
+    supportsVision: true,
+  },
+  {
     id: "openai/gpt-6.2-astra",
     name: "GPT-6.2 Astra",
     vendor: "openai",
-    description: "Новый флагман OpenAI GPT-6.2 (17.11.2026) для самых сложных задач: инженерия, профессиональная работа, исследования. Дешевле GPT-6 Astra — $8/$40.",
+    description: "Прошлый флагман OpenAI GPT-6.2 (17.11.2026): инженерия, профессиональная работа, исследования. GPT-6.3 Astra новее по той же цене — $8/$40.",
     category: "smart",
     contextTokens: 1_050_000,
     // Живой /models W48: $8/$40. Живой вызов с temperature 200.
@@ -344,17 +357,7 @@ export const TEXT_MODELS: TextModel[] = [
     streaming: true,
     supportsVision: true,
   },
-  {
-    id: "openai/gpt-5-mini",
-    name: "GPT-5 Mini",
-    vendor: "openai",
-    description: "Лёгкая GPT. Быстро и почти бесплатно для простых задач. ⚠️ OpenAI отключает её 11.12.2026 — замена: GPT-6 Luna / GPT-6.1 Terra.",
-    category: "fast",
-    contextTokens: 400_000,
-    pricing: { input: 0.25, output: 2.0 },
-    streaming: true,
-    supportsVision: true,
-  },
+
   {
     id: "google/gemini-3-flash-preview",
     name: "Gemini 3 Flash",
@@ -478,9 +481,9 @@ export const TEXT_MODELS: TextModel[] = [
     // сверено с живым /models); W41 (07.10.2026) — просел до $0.2088/$0.4176 (−78%);
     // W42 (12.10.2026) — вернулся к StreamLake $0.95526/$1.91052 (×4.6);
     // W45 (02.11.2026) — снова $1.6/$3.2 (+67%); W46 (09.11.2026) — $0.9553/$1.9105 (−40%);
-    // W47 (16.11.2026) — $0.9/$1.5.
+    // W47 (16.11.2026) — $0.9/$1.5; W51 (14.12.2026) — $0.8232/$1.5534.
     // Реселлеры сильно волатильны, следующий аудит сверит снова.
-    pricing: { input: 0.9, output: 1.5 },
+    pricing: { input: 0.8232, output: 1.5534 },
     isNew: true,
     streaming: true,
   },

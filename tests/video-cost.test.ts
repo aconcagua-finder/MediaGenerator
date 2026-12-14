@@ -91,8 +91,11 @@ describe("оценка стоимости видео", () => {
     expect(p("x-ai/grok-imagine-video-1.5-lite", "1080p")).toBeCloseTo(0.14, 4)
     expect(p("minimax/hailuo-3-max", "768p")).toBeCloseTo(0.08, 4)
     expect(p("alibaba/wan-3.0-prime", "1080p")).toBeCloseTo(0.28, 4)
-    expect(p("heygen/heygen-video-1", "2K")).toBeCloseTo(0.1, 4)
-    expect(p("heygen/heygen-video-1", "768p")).toBeCloseTo(0.036, 4)
+    expect(p("heygen/heygen-video-1", "2K")).toBeCloseTo(0.075, 4) // W51: подешевел с 0.1
+    expect(p("heygen/heygen-video-1", "768p")).toBeCloseTo(0.035, 4)
+    expect(p("alibaba/happywan", "1080p")).toBeCloseTo(0.2, 4)
+    expect(p("alibaba/happywan-prime", "720p")).toBeCloseTo(0.14, 4)
+    expect(p("black-forest-labs/flux-3-1-video", "1080p")).toBeCloseTo(0.22, 4)
     expect(p("black-forest-labs/flux-3-video", "2K")).toBeCloseTo(0.28, 4)
     expect(p("black-forest-labs/flux-3-video", "4K")).toBeCloseTo(0.41, 4)
     expect(p("bytedance/seedance-2.0-mini", "720p")).toBeCloseTo(1280 * 720 * 0.0234375 * 0.0000035, 3)
@@ -117,7 +120,7 @@ describe("оценка стоимости видео", () => {
   it("HeyGen Video (W46): появился 1080p", () => {
     const m = getVideoModel("heygen/heygen-video-1")!
     expect(m.resolutions).toContain("1080p")
-    expect(videoPricePerSecond(m, "1080p")).toBeCloseTo(0.1, 6)
+    expect(videoPricePerSecond(m, "1080p")).toBeCloseTo(0.075, 6) // W51: было 0.1
   })
 
   it("mischief 1 (W45): только i2v, от $0.005/сек", () => {
