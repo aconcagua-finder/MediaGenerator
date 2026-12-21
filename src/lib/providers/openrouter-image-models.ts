@@ -20,6 +20,7 @@
  *  - recraft/recraft-v4.1-flash-v2:free: бесплатный дубль с лимитами (W47);
  *  - tencent/hy-world-2.1-panorama: только 360°-панорама без параметров, просмотра панорам нет (W47);
  *  - recraft/recraft-v2: новый слаг, но старое поколение Recraft — V4/V4.1 лучше (W50);
+ *  - recraft/remove-background: утилита удаления фона, требует картинку на вход (W52);
  *  - *-preview, у которых есть GA, дубли прямых провайдеров и openrouter/auto*.
  *
  * Убраны: inclusionai/ming-image-0.1-design — пропала с OpenRouter (404, W43);
@@ -448,6 +449,18 @@ export const OPENROUTER_IMAGE_SPECS: OpenRouterImageSpec[] = [
     aspects: [],
     sizes: [],
     // токенный тариф × 4175 токенов (оценка)
+    price: { perImage: 0.01 },
+    imageInput: true,
+  },
+
+  {
+    modelId: "meta/muse-image-2",
+    displayName: "Meta Muse Image 2",
+    description: "Meta — преемник Muse Image (16.12.2026): генерация и правки по референсам (до 10), до 4K, единая низкая цена. ⚠️ Может потребовать подтверждения 18+ в настройках аккаунта OpenRouter.",
+    aspects: A_WIDE,
+    // /endpoints ещё даёт 512/768/1.5K/2.5K/3.5K и редкие форматы — в форму не выводим
+    sizes: ["1K", "2K", "4K"],
+    // W52: output_image $0.01 за изображение при любом размере
     price: { perImage: 0.01 },
     imageInput: true,
   },

@@ -53,7 +53,9 @@ describe("capabilities — image input", () => {
   it("supportsImageInput работает для OpenRouter Nano Banana и GPT-image", () => {
     expect(supportsImageInput("openrouter", "google/gemini-3.1-flash-image")).toBe(true)
     expect(supportsImageInput("openrouter", "google/gemini-3.1-flash-lite-image")).toBe(true)
-    expect(supportsImageInput("openrouter", "openai/gpt-5-image")).toBe(true)
+    expect(supportsImageInput("openrouter", "openai/gpt-5.4-image-2")).toBe(true)
+    // пропала с OpenRouter (аудит W52)
+    expect(supportsImageInput("openrouter", "openai/gpt-5-image")).toBe(false)
   })
 
   it("supportsImageInput false для моделей без image-input", () => {

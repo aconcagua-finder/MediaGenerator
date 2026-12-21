@@ -104,16 +104,6 @@ const EDIT_MODELS: EditModel[] = [
 
   // === OpenAI через OpenRouter ===
   {
-    key: "openrouter::openai/gpt-5-image",
-    provider: "openrouter",
-    modelId: "openai/gpt-5-image",
-    name: "GPT-5 Image",
-    vendorLabel: "OpenRouter",
-    vendorTone: "openrouter",
-    hint: "OpenAI image через OpenRouter — без отдельного ключа OpenAI",
-    category: "Через OpenRouter",
-  },
-  {
     key: "openrouter::openai/gpt-5.4-image-2",
     provider: "openrouter",
     modelId: "openai/gpt-5.4-image-2",

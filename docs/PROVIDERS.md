@@ -1,6 +1,6 @@
 # MediaGenerator — Провайдеры и модели
 
-> Актуально на: ноябрь 2026 (аудит 2026-W48)
+> Актуально на: декабрь 2026 (аудит 2026-W52)
 
 ---
 
@@ -116,7 +116,7 @@
 | Gemini 3.1 Flash Lite Image (Nano Banana 2 Lite) | `google/gemini-3.1-flash-lite-image` | $0.034 |
 | Gemini 3 Pro Image | `google/gemini-3-pro-image` | $0.08 |
 | Gemini 2.5 Flash Image ⚠️ off 02.10.2026 | `google/gemini-2.5-flash-image` | $0.039 |
-| GPT-5 Image | `openai/gpt-5-image` | $0.10 |
+| ~~GPT-5 Image~~ | ~~`openai/gpt-5-image`~~ | пропала с OpenRouter, убрана (W52) |
 | GPT-5.4 Image 2 | `openai/gpt-5.4-image-2` | $0.12 |
 | FLUX.2 Pro | `black-forest-labs/flux.2-pro` | $0.03 |
 | FLUX.2 Max | `black-forest-labs/flux.2-max` | $0.07 |
@@ -213,6 +213,7 @@
 | Krea 2 Medium | `krea/krea-2-medium` | $0.03 | — | да |
 | Krea 2 Medium Turbo | `krea/krea-2-medium-turbo` | $0.015 | — | да |
 | Meta Muse Image | `meta/muse-image` | $0.01 | — | да |
+| Meta Muse Image 2 (W52) | `meta/muse-image-2` | $0.01 | 1K/2K/4K | да |
 | Hy Image 3.5 (preview) | `tencent/hy-image-v3.5-preview` | 1K $0.024 / 2K $0.096 | 1K/2K | да |
 | Riverflow V2 Fast | `sourceful/riverflow-v2-fast` | 1K $0.02 / 2K $0.04 | 1K/2K | да |
 | Riverflow V2 Pro | `sourceful/riverflow-v2-pro` | 1K $0.15 / 2K $0.15 / 4K $0.33 | 1K/2K/4K | да |
@@ -532,6 +533,37 @@ $0.048 (OpenRouter сейчас даёт скидку 50%). Цены Gemini-по
 >   прошла, но модель всё ещё Active. Sonnet 4.5 уходит 30.11.2026 — в реестре нет.
 > - **Perplexity:** даты отключения Sonar Chat Completions в changelog нет; 24.10 из Agent API уходят GPT-5.x — не касается.
 > - **Дубли цен:** `OPENAI_PRICING` (reddit-search), `PERPLEXITY_PRICING`, `cover-models.ts` совпадают с живыми ценами.
+
+> **Аудит 2026-W52 (21.12.2026).**
+> - **Механический дифф.** Видео: 35 id. **Добавлены** `bytedance/seedance-2.6` (18.12, t2v/i2v по первому/последнему кадру,
+>   4–30 сек, 720p/1080p/4K, со звуком; цена по токенной формуле) и `meta/muse-video-2` (16.12, 720p, 4–30 сек, $0.08/сек,
+>   звук встроен; `supported_frame_images` пуст, поэтому только t2v). Прежние пропуски: `heygen/heygen-avatar-6(-turbo)`,
+>   `heygen/avatar-iv` (аватары), `gemini-omni-1.1-flash` (в реестре 1.2), `flux-video-upscale` (апскейла нет),
+>   `flux-video-edit` (кандидат в v2v, $0.03/сек против $0.28 у Aleph 2, контракт не проверен живым вызовом).
+>   Картинки: 79 id. **Добавлена** `meta/muse-image-2` (16.12, $0.01 за изображение, до 4K, до 10 референсов).
+>   ❗ **Убрана** `openai/gpt-5-image`: нет в `/models`, `/endpoints` пустой; строка гасится через `RETIRED_OPENROUTER_MODELS`.
+>   **Пропущены:** `recraft/remove-background` (новая, 04.12: утилита, обязателен вход-картинка), `recraft/recraft-v2`
+>   (отключается 30.12.2026), `minimax-h3-image-highspeed`, `hy-world-2.1-panorama`, `qwen-image-2.1-pro`, `krea/k3-edit`,
+>   Recraft V4 Styles, `*:batch`, дубли прямых провайдеров (`openai/gpt-image-2`, `recraft-v3`, `flux.2-klein-4b`),
+>   Gemini `*-preview` (исчезнут с OpenRouter 28.12.2026, сервис их не использует), `openrouter/auto*`.
+>   Текст: **добавлена** `google/gemini-helium` (18.12, GA, $1.5/$7.5, преемник Gemini 4 Hydrogen). **Пропущены**
+>   `deepseek/deepseek-v4.1-flash-1214` (датированный снапшот, но заметно дешевле, $0.034/$0.60), `google/lyria-4` (музыка),
+>   `:batch`/`:tee`/`-pro`/`~latest` и старые поколения.
+> - **Чат:** ❗ **убрана `gemini-4-argon`**: с 15.12.2026 Google направляет её запросы в `gemini-4-carbon` по той же цене.
+>   Дрейф: `deepseek-v4-pro` → $0.8882/$1.5082, `deepseek-v4.1-flash` $0.0503/$0.48 → $0.13/$0.59.
+> - **Картинки:** ⏳ `gpt-image-2` — отключение 10.02.2027 подтверждено, это дефолт обложек `3d_with_text`: перевести в январе.
+>   В xAI, BFL и Recraft новых отключений image-моделей не найдено.
+> - **Видео:** FLUX.3 Video подешевел: 720p $0.17 → $0.15, 1080p $0.29 → $0.24. HappyWan Prime получил 4K ($0.51/сек),
+>   Wan 3.0 и Prime — формат 21:9. FLUX 3.1 Video: скидка BFL 50% до 23.12, затем 25% до 06.01.2027.
+> - **Классификатор:** `claude-sonnet-4.6` Active, отключение не раньше 17.02.2027.
+> - **Публикации:** в списке обложек `gpt-5-image` заменена на `gpt-5.4-image-2`; `OPENAI_PRICING` без изменений.
+>   `PERPLEXITY_PRICING` совпадает с `perplexity/*` на OpenRouter. ⚠️ Поддержка Sonar Chat Completions закончилась 27.09.2026
+>   (docs.perplexity.ai, migrate-from-sonar): синхронные и потоковые запросы Perplexity постепенно переводит на Agent API сам,
+>   наш поиск потоковый и должен работать, но живым вызовом не проверялось, а фактическая цена может отличаться от нашей
+>   оценки. Нужна миграция на `POST /v1/agent` отдельной задачей.
+> - **Озвучка:** ⏳ `gemini-3.1-flash-tts-preview` Google отключает 30.01.2027, замена `gemini-3.8-flash-tts`/`-lite-tts`
+>   (обе есть на OpenRouter) — перевести до конца января.
+> - Новые модели платной генерацией не проверялись: параметры и цены взяты из живого API OpenRouter.
 
 > **Аудит 2026-W51 (14.12.2026).**
 > - **Механический дифф.** Видео: 33 id (было 30). **Добавлены** `black-forest-labs/flux-3-1-video` (09.12, t2v/i2v по
@@ -938,14 +970,16 @@ Reddit-обсуждений: запускается web-search-tool, модел�
 | `google/veo-3.1-lite` | оба | да | 4/6/8 | 720p/1080p | ~0.05 |
 | `minimax/hailuo-3` | оба | да³ | 5/10 | 2K | ~0.13 |
 | `runway/gen-4.5` | оба | нет | 5/10 | 720p | ~0.12 |
-| `black-forest-labs/flux-3-video` | оба | да⁴ | 5/10/15/20 | 720p/1080p/2K/4K | ~0.17–0.41 |
+| `black-forest-labs/flux-3-video` | оба | да⁴ | 5/10/15/20 | 720p/1080p/2K/4K | ~0.15–0.41 (W52) |
 | `black-forest-labs/flux-3-1-video` (W51) | оба | да⁴ | 5–20 | 720p/1080p/2K/4K | ~0.12–0.41 (high) |
 | `minimax/hailuo-3-max` | оба | нет | 5/10/15 | 480p/768p | ~0.05–0.08 |
 | `minimax/hailuo-2.3` | оба | нет | 6/10 | 1080p | ~0.082 |
 | `alibaba/wan-3.0` | оба | да | 5–30 | 480p/720p/1080p | ~0.10 |
 | `alibaba/wan-3.0-prime` | оба | да | 5–30 | 480p/720p/1080p | ~0.14 |
 | `alibaba/happywan` (W51) | оба | да | 2–45 | 480p/720p/1080p | ~0.05–0.20 |
-| `alibaba/happywan-prime` (W51) | оба | да | 2–45 | 480p/720p/1080p | ~0.068–0.28 |
+| `alibaba/happywan-prime` (W51) | оба | да | 2–45 | 480p/720p/1080p/4K (W52) | ~0.068–0.51 |
+| `bytedance/seedance-2.6` (W52) | оба | да | 4–30 | 720p/1080p/4K | ~0.25–1.01 |
+| `meta/muse-video-2` (W52) | только t2v | встроен | 4–30 | 720p | ~0.08 |
 | `bytedance/seedance-2.5` | оба | да | 4–30 | 480p/720p/1080p (W49) | ~0.10–0.57 |
 | `bytedance/seedance-2.5-flash` (W48) | оба | да | 4–30 | 480p/720p | ~0.067–0.15 |
 | `bytedance/seedance-2.0-fast` | оба | да | 4/8/12 | 480p/720p | ~0.054–0.12 (W49) |

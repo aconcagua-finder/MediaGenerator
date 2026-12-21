@@ -21,6 +21,7 @@ const RETIRED_OPENROUTER_MODELS = [
   "microsoft/mai-image-2.5", // пропала с OpenRouter, /endpoints пустой (аудит W50)
   "microsoft/mai-image-2.5-pro", // то же (аудит W50)
   "openai/gpt-5-image-mini", // то же (аудит W50)
+  "openai/gpt-5-image", // то же (аудит W52)
 ]
 
 /**

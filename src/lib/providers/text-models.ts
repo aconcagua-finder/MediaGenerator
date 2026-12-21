@@ -3,7 +3,7 @@
  * Все они вызываются через единый OpenRouter endpoint (chat/completions),
  * поэтому достаточно одного API-ключа OpenRouter.
  *
- * Цены и контекстные окна проверены через openrouter.ai/api/v1/models — 07.12.2026 (W50).
+ * Цены и контекстные окна проверены через openrouter.ai/api/v1/models — 21.12.2026 (W52).
  */
 
 export interface TextModel {
@@ -246,26 +246,13 @@ export const TEXT_MODELS: TextModel[] = [
     supportsVision: true,
   },
   {
-    id: "google/gemini-4-argon",
-    name: "Gemini 4 Argon",
-    vendor: "google",
-    description: "Новейший флагман Google (13.10.2026): рассуждающая модель для кода, математики и сложных многошаговых задач. 1M контекст, принимает картинки.",
-    category: "smart",
-    contextTokens: 1_049_000,
-    // Живой /models W43. У Perplexity цена Argon «вводная до 30.11.2026» — следить за дрейфом.
-    pricing: { input: 4.0, output: 20.0 },
-    isNew: true,
-    streaming: true,
-    supportsVision: true,
-  },
-  {
     id: "google/gemini-4-carbon",
     name: "Gemini 4 Carbon",
     vendor: "google",
     description: "Свежая топ-модель Gemini 4 (10.11.2026) для кода, агентных и сложных рассуждений. Картинки, аудио, видео и файлы на входе, 1M контекст.",
     category: "smart",
     contextTokens: 1_049_000,
-    // Живой /models W47: $2/$10, как у Argon. Живой вызов с temperature 200.
+    // Живой /models W47: $2/$10; W50: $4/$20. С 15.12.2026 Google направляет сюда запросы Gemini 4 Argon.
     pricing: { input: 4.0, output: 20.0 },
     isNew: true,
     streaming: true,
@@ -297,10 +284,23 @@ export const TEXT_MODELS: TextModel[] = [
     supportsVision: true,
   },
   {
+    id: "google/gemini-helium",
+    name: "Gemini Helium",
+    vendor: "google",
+    description: "Преемник Gemini 4 Hydrogen (18.12.2026) по той же цене: код, агентные задачи, массовая обработка. 1M контекст, принимает картинки.",
+    category: "fast",
+    contextTokens: 1_049_000,
+    // Живой /models W52: $1.5/$7.5 (ai.google.dev — GA)
+    pricing: { input: 1.5, output: 7.5 },
+    isNew: true,
+    streaming: true,
+    supportsVision: true,
+  },
+  {
     id: "google/gemini-4-hydrogen",
     name: "Gemini 4 Hydrogen",
     vendor: "google",
-    description: "Рабочая лошадка Gemini 4 (12.11.2026): код, агентные задачи, массовая обработка — быстрее и дешевле Carbon/Argon. 1M контекст, принимает картинки.",
+    description: "Рабочая лошадка Gemini 4 (12.11.2026): код, агентные задачи, массовая обработка — быстрее и дешевле Carbon. Преемник — Gemini Helium по той же цене. 1M контекст, принимает картинки.",
     category: "fast",
     contextTokens: 1_049_000,
     // Живой /models W47: $1.5/$7.5. Живой вызов с temperature 200.
@@ -481,9 +481,9 @@ export const TEXT_MODELS: TextModel[] = [
     // сверено с живым /models); W41 (07.10.2026) — просел до $0.2088/$0.4176 (−78%);
     // W42 (12.10.2026) — вернулся к StreamLake $0.95526/$1.91052 (×4.6);
     // W45 (02.11.2026) — снова $1.6/$3.2 (+67%); W46 (09.11.2026) — $0.9553/$1.9105 (−40%);
-    // W47 (16.11.2026) — $0.9/$1.5; W51 (14.12.2026) — $0.8232/$1.5534.
+    // W47 (16.11.2026) — $0.9/$1.5; W51 (14.12.2026) — $0.8232/$1.5534; W52 (21.12.2026) — $0.8882/$1.5082.
     // Реселлеры сильно волатильны, следующий аудит сверит снова.
-    pricing: { input: 0.8232, output: 1.5534 },
+    pricing: { input: 0.8882, output: 1.5082 },
     isNew: true,
     streaming: true,
   },
@@ -496,8 +496,9 @@ export const TEXT_MODELS: TextModel[] = [
     contextTokens: 1_049_000,
     // W42: дефолт /models сместился с реселлера ($0.05/$1.2) на нативный DeepSeek $0.15/$0.60.
     // W43: снова реселлер — $0.04/$0.08 (нативный тариф DeepSeek теперь у снапшота -1017).
-    // W44: $0.02/$1.00; W45: $0.045/$0.50; W46: $0.051/$0.567; W47: $0.14/$0.42; W48: $0.0498/$0.1992.
-    pricing: { input: 0.0503, output: 0.48 },
+    // W44: $0.02/$1.00; W45: $0.045/$0.50; W46: $0.051/$0.567; W47: $0.14/$0.42; W48: $0.0498/$0.1992;
+    // W50: $0.0503/$0.48; W52: $0.13/$0.59.
+    pricing: { input: 0.13, output: 0.59 },
     isNew: true,
     streaming: true,
     supportsVision: true,
