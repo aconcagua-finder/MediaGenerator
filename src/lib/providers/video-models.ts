@@ -23,6 +23,7 @@ export type VideoVendor =
   | "bfl"
   | "heygen"
   | "tbc"
+  | "meta"
 
 /**
  * Режимы модели:
@@ -280,10 +281,10 @@ export const VIDEO_MODELS: VideoModel[] = [
     durations: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
     resolutions: ["720p", "1080p", "2K", "4K"],
     aspectRatios: ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
-    // cents_per_second_output 720p 17 → $0.17, 1080p 29 → $0.29, 2K 28 → $0.28,
-    // 4K 41 → $0.41 (2K/4K добавлены в W43; 2K по прайсу дешевле 1080p). Продолжение
+    // cents_per_second_output 720p 15 → $0.15, 1080p 24 → $0.24 (W52: было 17/29), 2K 28 → $0.28,
+    // 4K 41 → $0.41 (2K/4K добавлены в W43). Продолжение
     // клипа дороже — отдельные SKU, в оценку за секунду не входит
-    price: { perSecond: { "720p": 0.17, "1080p": 0.29, "2K": 0.28, "4K": 0.41 } },
+    price: { perSecond: { "720p": 0.15, "1080p": 0.24, "2K": 0.28, "4K": 0.41 } },
     isNew: true,
   },
   {
@@ -326,7 +327,7 @@ export const VIDEO_MODELS: VideoModel[] = [
     russianSpeech: "partial",
     durations: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30],
     resolutions: ["480p", "720p", "1080p"],
-    aspectRatios: ["16:9", "9:16", "1:1", "4:3", "3:4"],
+    aspectRatios: ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"],
     // тариф по разрешению (duration_seconds_Xp), звук включён в цену
     price: { perSecond: { "480p": 0.05, "720p": 0.1, "1080p": 0.2 } },
     isNew: true,
@@ -341,7 +342,7 @@ export const VIDEO_MODELS: VideoModel[] = [
     russianSpeech: "partial",
     durations: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30],
     resolutions: ["480p", "720p", "1080p"],
-    aspectRatios: ["16:9", "9:16", "1:1", "4:3", "3:4"],
+    aspectRatios: ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"],
     // тариф по разрешению (duration_seconds_Xp), звук включён в цену
     price: { perSecond: { "480p": 0.068, "720p": 0.14, "1080p": 0.28 } },
     isNew: true,
@@ -366,15 +367,16 @@ export const VIDEO_MODELS: VideoModel[] = [
     id: "alibaba/happywan-prime",
     name: "HappyWan Prime",
     vendor: "alibaba",
-    description: "Alibaba — быстрый режим HappyWan: те же возможности (до 45 сек, 480p–1080p, со звуком), генерирует быстрее, но дороже. Русская озвучка не гарантирована.",
+    description: "Alibaba — быстрый режим HappyWan: те же возможности (до 45 сек, со звуком) плюс 4K, генерирует быстрее, но дороже. Русская озвучка не гарантирована.",
     modes: ["t2v", "i2v"],
     supportsAudio: true,
     russianSpeech: "partial",
     durations: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45],
-    resolutions: ["480p", "720p", "1080p"],
+    resolutions: ["480p", "720p", "1080p", "4K"],
     aspectRatios: ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"],
-    // W51: duration_seconds_Xp, звук включён (тариф как у Wan 3.0 Prime)
-    price: { perSecond: { "480p": 0.068, "720p": 0.14, "1080p": 0.28 } },
+    // W51: duration_seconds_Xp, звук включён (тариф как у Wan 3.0 Prime). W52: появился 4K ($0.51;
+    // 4K HDR — отдельный SKU $0.59, в сервисе не запрашивается)
+    price: { perSecond: { "480p": 0.068, "720p": 0.14, "1080p": 0.28, "4K": 0.51 } },
     isNew: true,
   },
   {
@@ -532,6 +534,40 @@ export const VIDEO_MODELS: VideoModel[] = [
     isNew: true,
   },
   {
+    id: "bytedance/seedance-2.6",
+    name: "Seedance 2.6",
+    vendor: "bytedance",
+    description: "ByteDance — преемник Seedance 2.5 (декабрь 2026): стабильнее движение, точнее следует промпту. Клипы 4–30 сек, стартовый и конечный кадр, от 720p до 4K, со звуком. Немного дороже 2.5. Русская озвучка не подтверждена.",
+    modes: ["t2v", "i2v"],
+    supportsAudio: true,
+    russianSpeech: "none",
+    durations: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30],
+    resolutions: ["720p", "1080p", "4K"],
+    aspectRatios: ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"],
+    // W52: ширина×высота×0.0234375×цена токена (звук не влияет): 720p $0.0000117, 1080p $0.0000128,
+    // 4K $0.0000052. Живой генерацией не проверялось, факт — из usage.cost
+    price: { perSecond: { "720p": 0.2527, "1080p": 0.6221, "4K": 1.0109 } },
+    isNew: true,
+  },
+  {
+    id: "meta/muse-video-2",
+    name: "Muse Video 2",
+    vendor: "meta",
+    description: "Meta — Muse Video 2 (16.12.2026): клипы 4–30 сек в 720p, звук генерируется всегда и входит в цену. В сервисе — только из текста. Русская озвучка не подтверждена. Может потребоваться подтверждение 18+ в аккаунте OpenRouter.",
+    // supported_frame_images пуст: стартового кадра нет, картинки только референсами (input_references),
+    // которых в обычном режиме формы нет. Задачи edit/extend (видео на вход) тоже не используем.
+    modes: ["t2v"],
+    supportsAudio: false,
+    builtInAudio: true, // параметра generate_audio у модели нет
+    russianSpeech: "partial",
+    durations: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30],
+    resolutions: ["720p"],
+    aspectRatios: ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"],
+    // W52: video_output_seconds_720p $0.08; входное видео — ещё $0.08/сек (не используем)
+    price: { perSecond: { "720p": 0.08 } },
+    isNew: true,
+  },
+  {
     id: "bytedance/seedance-2.5",
     name: "Seedance 2.5",
     vendor: "bytedance",
@@ -673,13 +709,16 @@ export const VIDEO_PRICING_SKUS: Record<string, Record<string, number>> = {
   "minimax/hailuo-2.3": { duration_seconds: 0.0817 },
   "runway/gen-4.5": { cents_per_second_output: 12 },
   "black-forest-labs/flux-3-video": {
-    cents_per_second_output: 17,
-    cents_per_second_output_720p: 17, cents_per_second_output_1080p: 29,
+    cents_per_second_output: 15,
+    cents_per_second_output_720p: 15, cents_per_second_output_1080p: 24,
     cents_per_second_output_2k: 28, cents_per_second_output_4k: 41,
-    cents_per_second_video_continuation_720p: 41, cents_per_second_video_continuation_1080p: 53,
+    cents_per_second_video_continuation_720p: 21, cents_per_second_video_continuation_1080p: 27,
     cents_per_second_video_continuation_2k: 31, cents_per_second_video_continuation_4k: 45,
   },
-  "alibaba/wan-3.0": { duration_seconds_480p: 0.05, duration_seconds_720p: 0.1, duration_seconds_1080p: 0.2 },
+  "alibaba/wan-3.0": {
+    duration_seconds_480p: 0.05, duration_seconds_720p: 0.1, duration_seconds_1080p: 0.2,
+    input_video_seconds_480p: 0.05, input_video_seconds_720p: 0.1, input_video_seconds_1080p: 0.2,
+  },
   "bytedance/seedance-2.0-fast": { video_tokens: 0.0000056, video_tokens_without_audio: 0.0000056, video_tokens_with_video_input: 0.0000033 },
   "x-ai/grok-imagine-video": {
     cents_per_image_input: 0.2, cents_per_video_output_second_480p: 5, cents_per_video_output_second_720p: 7,
@@ -693,7 +732,10 @@ export const VIDEO_PRICING_SKUS: Record<string, Record<string, number>> = {
     cents_per_video_output_second_720p: 3, cents_per_video_output_second_1080p: 14,
   },
   "minimax/hailuo-3-max": { duration_seconds: 0.08, duration_seconds_480p: 0.05, duration_seconds_768p: 0.08 },
-  "alibaba/wan-3.0-prime": { duration_seconds_480p: 0.068, duration_seconds_720p: 0.14, duration_seconds_1080p: 0.28 },
+  "alibaba/wan-3.0-prime": {
+    duration_seconds_480p: 0.068, duration_seconds_720p: 0.14, duration_seconds_1080p: 0.28,
+    input_video_seconds_480p: 0.068, input_video_seconds_720p: 0.14, input_video_seconds_1080p: 0.28,
+  },
   "bytedance/seedance-2.0-mini": { video_tokens: 0.0000035, video_tokens_without_audio: 0.0000035, video_tokens_with_video_input: 0.0000021 },
   "bytedance/seedance-2.5": {
     video_tokens: 0.0000107, video_tokens_without_audio: 0.0000107, video_tokens_with_video_input: 0.0000064,
@@ -708,6 +750,12 @@ export const VIDEO_PRICING_SKUS: Record<string, Record<string, number>> = {
     long_reference_duration_seconds_480p: 0.025, long_reference_duration_seconds_768p: 0.05, long_reference_duration_seconds_1080p: 0.08, long_reference_duration_seconds_2k: 0.095,
     reference_input_images: 0.04,
   },
+  "bytedance/seedance-2.6": {
+    video_tokens: 0.0000117, video_tokens_without_audio: 0.0000117, video_tokens_with_video_input: 0.000007,
+    video_tokens_1080p: 0.0000128, video_tokens_1080p_with_video_input: 0.0000077,
+    video_tokens_4k: 0.0000052, video_tokens_4k_with_video_input: 0.0000032,
+  },
+  "meta/muse-video-2": { video_input_seconds: 0.08, video_output_seconds_720p: 0.08 },
   "tbc/mischief-1": { cents_per_video_output_second_480p: 0.5, cents_per_video_output_second_720p: 1 },
   "alibaba/happywan": {
     duration_seconds_480p: 0.05, duration_seconds_720p: 0.1, duration_seconds_1080p: 0.2,
@@ -715,7 +763,9 @@ export const VIDEO_PRICING_SKUS: Record<string, Record<string, number>> = {
   },
   "alibaba/happywan-prime": {
     duration_seconds_480p: 0.068, duration_seconds_720p: 0.14, duration_seconds_1080p: 0.28,
+    duration_seconds_4k: 0.51, duration_seconds_4k_hdr: 0.59,
     input_video_seconds_480p: 0.0408, input_video_seconds_720p: 0.084, input_video_seconds_1080p: 0.168,
+    input_video_seconds_4k: 0.31,
   },
   "black-forest-labs/flux-3-1-video": {
     cents_per_second_output_low_720p: 10, cents_per_second_output_high_720p: 12,
@@ -746,6 +796,7 @@ export const VIDEO_VENDOR_COLORS: Record<VideoVendor, { dot: string; text: strin
   bfl:       { dot: "bg-lime-400", text: "text-lime-300", label: "Black Forest Labs" },
   heygen:    { dot: "bg-pink-400", text: "text-pink-300", label: "HeyGen" },
   tbc:       { dot: "bg-teal-400", text: "text-teal-300", label: "TBC" },
+  meta:      { dot: "bg-indigo-400", text: "text-indigo-300", label: "Meta" },
 }
 
 /** Подписи/цвета для индикатора русской озвучки */

@@ -27,13 +27,13 @@ export const COVER_MODELS: CoverModelOption[] = [
     approxCost: "~$0.04-0.13",
   },
   {
-    id: "openrouter:openai/gpt-5-image",
+    id: "openrouter:openai/gpt-5.4-image-2",
     provider: "openrouter",
-    model: "openai/gpt-5-image",
-    label: "GPT-5 Image (OpenRouter)",
+    model: "openai/gpt-5.4-image-2",
+    label: "GPT-5.4 Image 2 (OpenRouter)",
     hint: "Через OpenRouter — если хочется использовать единый ключ.",
     goodForCyrillic: true,
-    approxCost: "~$0.10",
+    approxCost: "~$0.12",
   },
   {
     id: "openrouter:google/gemini-3-pro-image",
