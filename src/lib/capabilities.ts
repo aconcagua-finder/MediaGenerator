@@ -16,6 +16,8 @@ import { OPENROUTER_IMAGE_INPUT_IDS } from "./providers/openrouter-image-models"
 /** Текстовые модели в чате, которые понимают image_url (через OpenRouter). */
 export const VISION_TEXT_MODELS = new Set<string>([
   // Anthropic — все Claude 4.x и 5.x понимают изображения
+  "anthropic/claude-sonnet-5.6",
+  "anthropic/claude-opus-5.6",
   "anthropic/claude-sonnet-5.5",
   "anthropic/claude-opus-5.5",
   "anthropic/claude-opus-5",

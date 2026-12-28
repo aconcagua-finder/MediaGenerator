@@ -52,4 +52,16 @@ describe("реестр текстовых моделей", () => {
       expect(supportsVision(id), id).toBe(true)
     }
   })
+
+  it("новые модели W53: Claude 5.6 с ценами живого /models и vision", async () => {
+    const { supportsVision } = await import("@/lib/capabilities")
+    const expected: Record<string, { input: number; output: number }> = {
+      "anthropic/claude-sonnet-5.6": { input: 2.0, output: 10.0 },
+      "anthropic/claude-opus-5.6": { input: 4.0, output: 20.0 },
+    }
+    for (const [id, pricing] of Object.entries(expected)) {
+      expect(getTextModel(id)?.pricing, id).toEqual(pricing)
+      expect(supportsVision(id), id).toBe(true)
+    }
+  })
 })

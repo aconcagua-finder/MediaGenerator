@@ -152,6 +152,12 @@ describe("стоимость новых image-моделей OpenRouter", () => 
     expect(calculateCost("openrouter", "sourceful/riverflow-v2.6-pro", { image_size: "4K" }, 1)).toBeCloseTo(0.17, 6)
   })
 
+  it("новая модель W53: Riverflow V2.7 Pro (tier-цены как у 2.6 Pro, правка доступна)", () => {
+    expect(calculateCost("openrouter", "sourceful/riverflow-v2.7-pro", { image_size: "1K" }, 1)).toBeCloseTo(0.13, 6)
+    expect(calculateCost("openrouter", "sourceful/riverflow-v2.7-pro", { image_size: "4K" }, 1)).toBeCloseTo(0.17, 6)
+    expect(supportsImageInput("openrouter", "sourceful/riverflow-v2.7-pro")).toBe(true)
+  })
+
   it("FLUX.3 не перехватывается веткой «flux» старых FLUX.2", () => {
     expect(getOpenRouterImageSpec("black-forest-labs/flux-3-image")).not.toBeNull()
     expect(calculateCost("openrouter", "black-forest-labs/flux-3-image", { image_size: "2K" }, 1)).toBeCloseTo(0.1, 6)

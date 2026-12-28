@@ -104,6 +104,10 @@ describe("оценка стоимости видео", () => {
     expect(p("bytedance/seedance-2.6", "720p")).toBeCloseTo(1280 * 720 * 0.0234375 * 0.0000117, 3)
     expect(p("bytedance/seedance-2.6", "1080p")).toBeCloseTo(1920 * 1080 * 0.0234375 * 0.0000128, 3)
     expect(p("bytedance/seedance-2.6", "4K")).toBeCloseTo(3840 * 2160 * 0.0234375 * 0.0000052, 3)
+    // W53: Seedance 2.6 Flash и mischief 2
+    expect(p("bytedance/seedance-2.6-flash", "720p")).toBeCloseTo(1280 * 720 * 0.0234375 * 0.0000047, 3)
+    expect(p("bytedance/seedance-2.6-flash", "1080p")).toBeCloseTo(1920 * 1080 * 0.0234375 * 0.0000042, 3)
+    expect(p("tbc/mischief-2", "768p")).toBeCloseTo(0.02, 4)
     expect(p("black-forest-labs/flux-3-video", "2K")).toBeCloseTo(0.28, 4)
     expect(p("black-forest-labs/flux-3-video", "4K")).toBeCloseTo(0.41, 4)
     expect(p("bytedance/seedance-2.0-mini", "720p")).toBeCloseTo(1280 * 720 * 0.0234375 * 0.0000035, 3)
