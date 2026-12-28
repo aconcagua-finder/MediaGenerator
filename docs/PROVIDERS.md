@@ -1,6 +1,6 @@
 # MediaGenerator — Провайдеры и модели
 
-> Актуально на: декабрь 2026 (аудит 2026-W52)
+> Актуально на: декабрь 2026 (аудит 2026-W53)
 
 ---
 
@@ -220,6 +220,7 @@
 | Riverflow V2.5 Fast | `sourceful/riverflow-v2.5-fast` | 1K $0.019 / 2K $0.021 | 1K/2K | да |
 | Riverflow V2.5 Pro | `sourceful/riverflow-v2.5-pro` | 1K $0.13 / 2K $0.15 / 4K $0.17 | 1K/2K/4K | да |
 | Riverflow V2.6 Pro | `sourceful/riverflow-v2.6-pro` | 1K $0.13 / 2K $0.15 / 4K $0.17 (факт 1K $0.151) | 1K/2K/4K | да |
+| Riverflow V2.7 Pro (W53) | `sourceful/riverflow-v2.7-pro` | 1K $0.13 / 2K $0.15 / 4K $0.17 | 1K/2K/4K | да |
 
 Запрос: `{ model, prompt, n: 1, aspect_ratio?, resolution?, quality?, output_format?, input_references? }`
 (`image_size` формы → `resolution`, `0.5K` → `512`). Ответ: `data[].b64_json` + `media_type`, `usage.cost`.
@@ -533,6 +534,28 @@ $0.048 (OpenRouter сейчас даёт скидку 50%). Цены Gemini-по
 >   прошла, но модель всё ещё Active. Sonnet 4.5 уходит 30.11.2026 — в реестре нет.
 > - **Perplexity:** даты отключения Sonar Chat Completions в changelog нет; 24.10 из Agent API уходят GPT-5.x — не касается.
 > - **Дубли цен:** `OPENAI_PRICING` (reddit-search), `PERPLEXITY_PRICING`, `cover-models.ts` совпадают с живыми ценами.
+
+> **Аудит 2026-W53 (28.12.2026).**
+> - **Механический дифф.** Видео: 37 id (+2). **Добавлены** `bytedance/seedance-2.6-flash` (22.12, t2v/i2v по первому/последнему
+>   кадру, 4–30 сек, 720p/1080p, со звуком; токены $0.0000047 / 1080p $0.0000042 → $0.1015 / $0.2041 за сек) и `tbc/mischief-2`
+>   (21.12, вариант MiniMax H3: t2v/i2v, 5/10/15 сек, 768p, 16:9/9:16, со звуком, $0.02/сек). Прежние пропуски без изменений:
+>   `heygen/heygen-avatar-6(-turbo)`, `heygen/avatar-iv` (аватары), `gemini-omni-1.1-flash` (в реестре 1.2),
+>   `flux-video-upscale` (апскейла нет), `flux-video-edit` (v2v-кандидат, контракт не проверен). Дрейфа видео-SKU нет.
+>   Картинки: 81 id (+2). **Добавлена** `sourceful/riverflow-v2.7-pro` (22.12, тариф за токен как у 2.6 Pro, сетка 1K $0.13 /
+>   2K $0.15 / 4K $0.17). **Пропущены** `*:batch` (в т.ч. новый `gemini-nano-banana-3:batch`) и прежние пропуски W52.
+>   Gemini `*-preview` по плану W52 должны были исчезнуть 28.12, но `/endpoints` всё ещё живы — сервис их не использует.
+>   Текст: **добавлены** `anthropic/claude-sonnet-5.6` ($2/$10) и `anthropic/claude-opus-5.6` ($4/$20) (21.12, цены как у 5.5,
+>   1M контекст, vision). **Пропущены** `openai/gpt-6.2-cyber` (доступ только для проверенных исследователей безопасности,
+>   $40/$200), `deepseek-v4.1-flash-1214` (датированный снапшот), `:batch`/`:tee`.
+> - **Чат:** дрейф `deepseek-v4-pro` → $0.89/$1.5069, `deepseek-v4.1-flash` $0.13/$0.59 → $0.05/$0.24.
+>   По сообщениям прессы, заблокированные запросы к 5.6 Anthropic перенаправляет на модель постарше.
+> - **Картинки:** ⏳ `gpt-image-2` (дефолт обложек `3d_with_text`) отключается 10.02.2027, замена `gpt-image-2.6-*` — перевести
+>   в январе. ⏳ `recraft/recraft-v2` отключается 30.12.2026 (в реестре нет). `gemini-2.5-flash-image` всё ещё отвечает.
+> - **Видео:** xAI — новее `grok-imagine-video-1.5` нет. Цены реестра совпадают с живыми SKU.
+> - **Классификатор:** `claude-sonnet-4.6` Active, отключение не раньше 17.02.2027; Sonnet 5.6 автоматически доступен в списке.
+> - **Публикации:** `OPENAI_PRICING`, `PERPLEXITY_PRICING`, `cover-models.ts` без изменений. ⏳ миграция Perplexity на Agent API
+>   и `gemini-3.1-flash-tts-preview` (отключение 30.01.2027) остаются задачами на январь.
+> - Новые модели платной генерацией не проверялись: параметры и цены взяты из живого API OpenRouter.
 
 > **Аудит 2026-W52 (21.12.2026).**
 > - **Механический дифф.** Видео: 35 id. **Добавлены** `bytedance/seedance-2.6` (18.12, t2v/i2v по первому/последнему кадру,
@@ -979,6 +1002,7 @@ Reddit-обсуждений: запускается web-search-tool, модел�
 | `alibaba/happywan` (W51) | оба | да | 2–45 | 480p/720p/1080p | ~0.05–0.20 |
 | `alibaba/happywan-prime` (W51) | оба | да | 2–45 | 480p/720p/1080p/4K (W52) | ~0.068–0.51 |
 | `bytedance/seedance-2.6` (W52) | оба | да | 4–30 | 720p/1080p/4K | ~0.25–1.01 |
+| `bytedance/seedance-2.6-flash` (W53) | оба | да | 4–30 | 720p/1080p | ~0.10–0.20 |
 | `meta/muse-video-2` (W52) | только t2v | встроен | 4–30 | 720p | ~0.08 |
 | `bytedance/seedance-2.5` | оба | да | 4–30 | 480p/720p/1080p (W49) | ~0.10–0.57 |
 | `bytedance/seedance-2.5-flash` (W48) | оба | да | 4–30 | 480p/720p | ~0.067–0.15 |
@@ -990,6 +1014,7 @@ Reddit-обсуждений: запускается web-search-tool, модел�
 | `heygen/heygen-video-1` | оба | встроен⁵ | 5–30 (W51) | 480p/768p/1080p/2K | ~0.02–0.075 (W51) |
 | `google/gemini-omni-1.2-flash` (W46) | оба | да (в цене) | 3/5/8/10/12/15 | 360p/720p/1080p/4K | ~0.023–0.209 |
 | `tbc/mischief-1` | только i2v | нет | 3/5 | 480p/720p (16:9) | ~0.005–0.01 |
+| `tbc/mischief-2` (W53) | оба | да | 5/10/15 | 768p (16:9/9:16) | 0.02 |
 
 W49: Kling 3.0 Pro/Std, Kling O1, Wan 2.6 и Wan 2.7 пропали с OpenRouter (`POST /videos` → 404
 «No endpoints found») и убраны из реестра. Wan 2.7 в режиме «Картинка + звук» идёт через fal — не затронута.

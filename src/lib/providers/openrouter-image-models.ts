@@ -541,6 +541,18 @@ export const OPENROUTER_IMAGE_SPECS: OpenRouterImageSpec[] = [
     imageInput: true,
     transparentBackground: true,
   },
+  {
+    modelId: "sourceful/riverflow-v2.7-pro",
+    displayName: "Riverflow V2.7 Pro",
+    description: "Sourceful — свежая Riverflow 2.7 (22.12.2026): встроенное планирование композиции, дизайн и текст на картинке, до 4K. Цена как у 2.6 Pro.",
+    aspects: A_WIDE,
+    sizes: ["1K", "2K", "4K"],
+    // W53: тариф за токен как у 2.6 Pro ($0.0000311 image_output) — берём ту же сетку 1k 0.13 / 2k 0.15 / 4k 0.17.
+    // Живой генерацией не проверялось, факт — из usage.cost
+    price: { bySize: { "1K": 0.13, "2K": 0.15, "4K": 0.17 } },
+    imageInput: true,
+    transparentBackground: true,
+  },
 ]
 
 const SPEC_BY_ID = new Map(OPENROUTER_IMAGE_SPECS.map((s) => [s.modelId, s]))

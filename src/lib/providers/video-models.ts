@@ -550,6 +550,22 @@ export const VIDEO_MODELS: VideoModel[] = [
     isNew: true,
   },
   {
+    id: "bytedance/seedance-2.6-flash",
+    name: "Seedance 2.6 Flash",
+    vendor: "bytedance",
+    description: "ByteDance — быстрая и дешёвая Seedance 2.6 (22.12.2026): клипы 4–30 сек, стартовый и конечный кадр, 720p/1080p, со звуком. Вдвое-втрое дешевле Seedance 2.6. Русская озвучка не подтверждена.",
+    modes: ["t2v", "i2v"],
+    supportsAudio: true,
+    russianSpeech: "none",
+    durations: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30],
+    resolutions: ["720p", "1080p"],
+    aspectRatios: ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"],
+    // W53: ширина×высота×0.0234375×цена токена (звук не влияет): 720p $0.0000047, 1080p $0.0000042.
+    // Живой генерацией не проверялось, факт — из usage.cost
+    price: { perSecond: { "720p": 0.1015, "1080p": 0.2041 } },
+    isNew: true,
+  },
+  {
     id: "meta/muse-video-2",
     name: "Muse Video 2",
     vendor: "meta",
@@ -662,6 +678,21 @@ export const VIDEO_MODELS: VideoModel[] = [
     isNew: true,
   },
   {
+    id: "tbc/mischief-2",
+    name: "mischief 2",
+    vendor: "tbc",
+    description: "The Biological Computing Co. — вторая версия (21.12.2026), быстрый и дешёвый вариант MiniMax H3: из текста или стартового/конечного кадра, клипы 5/10/15 сек, 768p, 16:9 или 9:16, со звуком. $0.02/сек. Русская озвучка не подтверждена.",
+    modes: ["t2v", "i2v"],
+    supportsAudio: true,
+    russianSpeech: "none",
+    durations: [5, 10, 15],
+    resolutions: ["768p"],
+    aspectRatios: ["16:9", "9:16"],
+    // W53: cents_per_video_output_second_768p 2 (звук не влияет). Живой генерацией не проверялось
+    price: { perSecond: { "768p": 0.02 } },
+    isNew: true,
+  },
+  {
     id: "tbc/mischief-1",
     name: "mischief 1",
     vendor: "tbc",
@@ -757,6 +788,11 @@ export const VIDEO_PRICING_SKUS: Record<string, Record<string, number>> = {
   },
   "meta/muse-video-2": { video_input_seconds: 0.08, video_output_seconds_720p: 0.08 },
   "tbc/mischief-1": { cents_per_video_output_second_480p: 0.5, cents_per_video_output_second_720p: 1 },
+  "tbc/mischief-2": { cents_per_video_output_second_768p: 2 },
+  "bytedance/seedance-2.6-flash": {
+    video_tokens: 0.0000047, video_tokens_without_audio: 0.0000047, video_tokens_with_video_input: 0.0000028,
+    video_tokens_1080p: 0.0000042, video_tokens_1080p_with_video_input: 0.0000025,
+  },
   "alibaba/happywan": {
     duration_seconds_480p: 0.05, duration_seconds_720p: 0.1, duration_seconds_1080p: 0.2,
     input_video_seconds_480p: 0.05, input_video_seconds_720p: 0.1, input_video_seconds_1080p: 0.2,

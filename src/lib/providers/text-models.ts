@@ -3,7 +3,7 @@
  * Все они вызываются через единый OpenRouter endpoint (chat/completions),
  * поэтому достаточно одного API-ключа OpenRouter.
  *
- * Цены и контекстные окна проверены через openrouter.ai/api/v1/models — 21.12.2026 (W52).
+ * Цены и контекстные окна проверены через openrouter.ai/api/v1/models — 28.12.2026 (W53).
  */
 
 export interface TextModel {
@@ -37,14 +37,26 @@ export interface TextModel {
 export const TEXT_MODELS: TextModel[] = [
   // ===== Универсальные (баланс качества/цены) =====
   {
+    id: "anthropic/claude-sonnet-5.6",
+    name: "Claude Sonnet 5.6",
+    vendor: "anthropic",
+    description: "Свежий Sonnet (21.12.2026) — прямой апгрейд Sonnet 5.5 по той же цене: заметно сильнее в коде и агентных задачах. Лучший выбор по умолчанию.",
+    category: "balanced",
+    contextTokens: 1_000_000,
+    // W53: $2/$10, как у 5.5 (живой /models). Опасные запросы Anthropic может перенаправлять на модель постарше.
+    pricing: { input: 2.0, output: 10.0 },
+    isNew: true,
+    streaming: true,
+    supportsVision: true,
+  },
+  {
     id: "anthropic/claude-sonnet-5.5",
     name: "Claude Sonnet 5.5",
     vendor: "anthropic",
-    description: "Свежий Sonnet (28.09.2026) — прямой апгрейд Sonnet 5 по той же цене. Лучший выбор по умолчанию.",
+    description: "Прошлый Sonnet (28.09.2026). Sonnet 5.6 новее и стоит столько же.",
     category: "balanced",
     contextTokens: 1_000_000,
     pricing: { input: 2.0, output: 10.0 },
-    isNew: true,
     streaming: true,
     supportsVision: true,
   },
@@ -211,15 +223,27 @@ export const TEXT_MODELS: TextModel[] = [
     supportsVision: true,
   },
   {
+    id: "anthropic/claude-opus-5.6",
+    name: "Claude Opus 5.6",
+    vendor: "anthropic",
+    description: "Новейший Opus (21.12.2026) — топ от Anthropic для сложных рассуждений и кода. Сильнее Opus 5.5 по той же цене.",
+    category: "smart",
+    contextTokens: 1_000_000,
+    // W53: $4/$20, как у 5.5 (живой /models).
+    pricing: { input: 4.0, output: 20.0 },
+    isNew: true,
+    streaming: true,
+    supportsVision: true,
+  },
+  {
     id: "anthropic/claude-opus-5.5",
     name: "Claude Opus 5.5",
     vendor: "anthropic",
-    description: "Новейший Opus (сентябрь 2026) — топ от Anthropic. Умнее Opus 5 и на 20% дешевле.",
+    description: "Прошлый Opus (сентябрь 2026). Opus 5.6 новее и стоит столько же.",
     category: "smart",
     contextTokens: 1_000_000,
     // Релиз 22.09.2026, $4/$20 — дешевле Opus 5 ($5/$25). Сверено с живым /models (W40).
     pricing: { input: 4.0, output: 20.0 },
-    isNew: true,
     streaming: true,
     supportsVision: true,
   },
@@ -227,7 +251,7 @@ export const TEXT_MODELS: TextModel[] = [
     id: "anthropic/claude-opus-5",
     name: "Claude Opus 5",
     vendor: "anthropic",
-    description: "Прошлое поколение Opus (июль 2026). Opus 5.5 новее и дешевле.",
+    description: "Позапрошлое поколение Opus (июль 2026). Opus 5.6 новее и дешевле.",
     category: "smart",
     contextTokens: 1_000_000,
     pricing: { input: 5.0, output: 25.0 },
@@ -238,7 +262,7 @@ export const TEXT_MODELS: TextModel[] = [
     id: "anthropic/claude-opus-4.8",
     name: "Claude Opus 4.8",
     vendor: "anthropic",
-    description: "Позапрошлое поколение Opus (май 2026). Opus 5.5 новее и дешевле.",
+    description: "Старое поколение Opus (май 2026). Opus 5.6 новее и дешевле.",
     category: "smart",
     contextTokens: 1_000_000,
     pricing: { input: 5.0, output: 25.0 },
@@ -481,9 +505,9 @@ export const TEXT_MODELS: TextModel[] = [
     // сверено с живым /models); W41 (07.10.2026) — просел до $0.2088/$0.4176 (−78%);
     // W42 (12.10.2026) — вернулся к StreamLake $0.95526/$1.91052 (×4.6);
     // W45 (02.11.2026) — снова $1.6/$3.2 (+67%); W46 (09.11.2026) — $0.9553/$1.9105 (−40%);
-    // W47 (16.11.2026) — $0.9/$1.5; W51 (14.12.2026) — $0.8232/$1.5534; W52 (21.12.2026) — $0.8882/$1.5082.
+    // W47 (16.11.2026) — $0.9/$1.5; W51 (14.12.2026) — $0.8232/$1.5534; W52 (21.12.2026) — $0.8882/$1.5082; W53 (28.12.2026) — $0.89/$1.5069.
     // Реселлеры сильно волатильны, следующий аудит сверит снова.
-    pricing: { input: 0.8882, output: 1.5082 },
+    pricing: { input: 0.89, output: 1.5069 },
     isNew: true,
     streaming: true,
   },
@@ -497,8 +521,8 @@ export const TEXT_MODELS: TextModel[] = [
     // W42: дефолт /models сместился с реселлера ($0.05/$1.2) на нативный DeepSeek $0.15/$0.60.
     // W43: снова реселлер — $0.04/$0.08 (нативный тариф DeepSeek теперь у снапшота -1017).
     // W44: $0.02/$1.00; W45: $0.045/$0.50; W46: $0.051/$0.567; W47: $0.14/$0.42; W48: $0.0498/$0.1992;
-    // W50: $0.0503/$0.48; W52: $0.13/$0.59.
-    pricing: { input: 0.13, output: 0.59 },
+    // W50: $0.0503/$0.48; W52: $0.13/$0.59; W53: $0.05/$0.24.
+    pricing: { input: 0.05, output: 0.24 },
     isNew: true,
     streaming: true,
     supportsVision: true,
